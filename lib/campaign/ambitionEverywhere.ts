@@ -16,7 +16,7 @@ export const MATCH_CONFIRMED = true;
 export const MATCH_DOLLARS = 50_000;
 export const MATCH_ENDS_LABEL = "December 31";
 
-/** One teen, all 50 introships, one year. */
+/** One teen, a full year of Ambition (all 50 introships). */
 export const DOLLARS_PER_TEEN = 50;
 export const GOAL_TEENS = 2_000;
 
@@ -31,7 +31,7 @@ export function teensFunded(raisedDollars: number): number {
 
 /** Giving levels, before the match doubles them. */
 export const GIVING_LEVELS = [
-  { amount: 50, covers: "One teen, all 50 careers, one year", matched: "two teens" },
+  { amount: 50, covers: "One teen, a full year of Ambition", matched: "two teens" },
   { amount: 250, covers: "Five teens", matched: "ten teens" },
   { amount: 1_250, covers: "A homeroom of 25", matched: "two homerooms" },
   { amount: 5_000, covers: "An after-school program of 100", matched: "200 teens" },

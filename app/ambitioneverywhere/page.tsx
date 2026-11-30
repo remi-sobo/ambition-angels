@@ -55,11 +55,11 @@ export default async function AmbitionEverywherePage() {
     ? [
         { v: `${usd(MATCH_DOLLARS)} match`, l: "Every gift is doubled until it runs out." },
         { v: MATCH_ENDS_LABEL, l: "The match closes at midnight." },
-        { v: "$50 = 50 careers", l: "One teen, every introship, one year." },
+        { v: "$50 = one teen", l: "A full year of Ambition, with 50 careers to try." },
       ]
     : [
         { v: "50 careers", l: "Introships a teen can try in one sitting." },
-        { v: "$50 a teen", l: "One teen, every introship, one year." },
+        { v: "$50 = one teen", l: "A full year of Ambition, with 50 careers to try." },
       ];
 
   return (
@@ -130,7 +130,7 @@ export default async function AmbitionEverywherePage() {
         <div style={{ ...wrap, paddingTop: "clamp(72px,8vw,96px)", paddingBottom: "clamp(72px,8vw,96px)", display: "flex", flexDirection: "column", gap: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 720 }}>
             <p style={eyebrow("var(--orange)")}>What your gift does</p>
-            <h2 style={h2}>$50 gives one teen 50 careers to try.</h2>
+            <h2 style={h2}>$50 gives one teen a full year of Ambition.</h2>
             <p style={{ margin: 0, color: "var(--charcoal)" }}>
               {MATCH_CONFIRMED
                 ? `Through ${MATCH_ENDS_LABEL}, a donor is matching every gift up to ${usd(MATCH_DOLLARS)}. Pick a size. The match doubles it.`
@@ -216,8 +216,8 @@ export default async function AmbitionEverywherePage() {
       <section style={{ ...dots, color: "var(--cream)" }}>
         <div style={{ ...wrap, paddingTop: "clamp(88px,10vw,112px)", paddingBottom: "clamp(88px,10vw,112px)", display: "flex", flexDirection: "column", gap: 28, alignItems: "flex-start" }}>
           <div style={{ ...display, fontSize: "clamp(56px,9vw,128px)", lineHeight: 0.92 }}>
-            $50 gives a teen 50 careers.{" "}
-            {MATCH_CONFIRMED && <span style={{ color: "var(--orange)" }}>Until {MATCH_ENDS_LABEL}, it gives two.</span>}
+            $50 gives a teen a year of Ambition.{" "}
+            {MATCH_CONFIRMED && <span style={{ color: "var(--orange)" }}>Until {MATCH_ENDS_LABEL}, it covers two teens.</span>}
           </div>
           <DonateButton campaign={CAMPAIGN_SLUG} className={pillClass("primary", "lg")}>Give to Ambition Everywhere</DonateButton>
         </div>

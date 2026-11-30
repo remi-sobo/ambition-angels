@@ -34,9 +34,9 @@ const PRESETS = [
   { amount: 1000,  label: "$1,000", desc: "Career exposure for a full classroom" },
 ];
 
-// Ambition Everywhere giving levels: $50 is one teen, all 50 careers, one year.
+// Ambition Everywhere giving levels: $50 is one teen for a full year.
 const CAMPAIGN_PRESETS = [
-  { amount: 50,    label: "$50",    desc: "One teen, all 50 careers" },
+  { amount: 50,    label: "$50",    desc: "One teen, a full year" },
   { amount: 250,   label: "$250",   desc: "Five teens" },
   { amount: 1250,  label: "$1,250", desc: "A homeroom of 25" },
   { amount: 5000,  label: "$5,000", desc: "A program of 100" },

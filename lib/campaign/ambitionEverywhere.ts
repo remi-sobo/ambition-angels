@@ -4,11 +4,16 @@
  * The page's numbers all come from here. The counter adds up campaign gifts
  * in Stripe: every gift made from the campaign page carries
  * metadata.campaign = CAMPAIGN_SLUG (see /api/create-payment-intent). Gifts
- * that never touch Stripe (checks, DAF grants, wires) are added by hand with
- * the AMBITION_EVERYWHERE_OFFLINE_DOLLARS env var. The Stripe count lives in
+ * that never touch Stripe (checks, DAF grants, wires) come from BloomOS: staff
+ * tag them to the BLOOMOS_CAMPAIGN_NAME campaign when they enter them.
+ * AMBITION_EVERYWHERE_OFFLINE_DOLLARS is only a fallback for when BloomOS
+ * can't be reached. The Stripe count lives in
  * ambitionEverywhere.server.ts so client components can import these numbers.
  */
 export const CAMPAIGN_SLUG = "ambition-everywhere";
+
+/** The campaign's name in BloomOS. Offline gifts tagged to it count on the page. */
+export const BLOOMOS_CAMPAIGN_NAME = "Ambition Everywhere";
 
 /** Flip to false if the match is not committed. Every match line on the page,
  *  and the teens math, follows this one flag. */

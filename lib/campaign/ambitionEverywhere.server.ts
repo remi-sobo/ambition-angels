@@ -1,15 +1,17 @@
 import "server-only";
 import Stripe from "stripe";
-import { CAMPAIGN_SLUG } from "./ambitionEverywhere";
+import { fetchCampaignOfflineDollars } from "@/lib/site/bloomos";
+import { BLOOMOS_CAMPAIGN_NAME, CAMPAIGN_SLUG } from "./ambitionEverywhere";
 
 /**
  * Total donor dollars given to the campaign so far: one-time Stripe payments,
  * the first month of any monthly gift started from the page, and offline
- * gifts from the env var. Never throws: if Stripe can't be reached the page
- * shows the offline amount alone.
+ * gifts tagged to the campaign in BloomOS (the env var only if BloomOS can't
+ * be reached). Never throws: whatever can't be reached counts as zero.
  */
 export async function getCampaignRaisedDollars(): Promise<number> {
-  const offline = Number(process.env.AMBITION_EVERYWHERE_OFFLINE_DOLLARS ?? 0) || 0;
+  const fromBloomOS = await fetchCampaignOfflineDollars(BLOOMOS_CAMPAIGN_NAME);
+  const offline = fromBloomOS ?? (Number(process.env.AMBITION_EVERYWHERE_OFFLINE_DOLLARS ?? 0) || 0);
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return offline;
 

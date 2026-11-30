@@ -12,7 +12,11 @@ import { isSiteAdminPath, rewriteToSiteAdmin } from "@/lib/site/adminRoutes";
  *     address: it redirects to its /admin form. Sign-in is checked again in
  *     every website admin page and /api/site-admin route.
  *
- *  2. /demoday, the static Fast Forward demo-day lookbook (rewritten to
+ *  2. /ambitioneverywhere, the 2026 end of year campaign, is linked in print
+ *     and email as /AmbitionEverywhere. Any casing (with or without a dash)
+ *     308s to the one lowercase page.
+ *
+ *  3. /demoday, the static Fast Forward demo-day lookbook (rewritten to
  *     /demoday/index.html), sits behind a shared password (DEMODAY_PASSWORD)
  *     set by /api/demoday/login. Fails closed: with no password set, nobody
  *     gets in.
@@ -76,8 +80,15 @@ function demodayGateHtml(error: boolean): string {
 </html>`;
 }
 
+const CAMPAIGN_PATH = "/ambitioneverywhere";
+
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  if (pathname !== CAMPAIGN_PATH && pathname.toLowerCase().replace(/-/g, "") === CAMPAIGN_PATH) {
+    const url = req.nextUrl.clone();
+    url.pathname = CAMPAIGN_PATH;
+    return NextResponse.redirect(url, 308);
+  }
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (isSiteAdminPath(pathname)) return rewriteToSiteAdmin(req);
@@ -103,5 +114,8 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/site-admin", "/site-admin/:path*", "/demoday", "/demoday/index.html"],
+  matcher: [
+    "/AmbitionEverywhere", "/Ambitioneverywhere", "/ambitionEverywhere", "/AMBITIONEVERYWHERE",
+    "/ambition-everywhere", "/Ambition-Everywhere",
+    "/admin", "/admin/:path*", "/site-admin", "/site-admin/:path*", "/demoday", "/demoday/index.html"],
 };

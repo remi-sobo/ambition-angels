@@ -33,6 +33,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 - `/impact` — impact metrics and evidence base
 - `/about` — story, board of directors, advisory board (static data inline, photos in `public/images`)
 - `/donate` — Stripe donation flow (`DonateButton` → `DonateModal`); GiveButter has been removed
+- `/ambitioneverywhere` — the 2026 end of year campaign (any casing of `/AmbitionEverywhere` 308s here in `middleware.ts`). The cybersecurity introship made with Twilio plays in a popout (`app/ambitioneverywhere/`, clips in `public/ambition-everywhere/`). Campaign numbers and the `MATCH_CONFIRMED` flag live in `lib/campaign/ambitionEverywhere.ts`; gifts from the page carry `metadata.campaign` in Stripe and the teens counter adds them up (`ambitionEverywhere.server.ts`, revalidated every 5 minutes) plus `AMBITION_EVERYWHERE_OFFLINE_DOLLARS`.
 - `/coach` — Ambition Coach volunteer sign-up
 - `/founder` — founder profile
 - `/program-partners` — outreach page (noindex, not linked from nav)
@@ -96,6 +97,7 @@ style={{
 - `CRON_SECRET` — the outbox retry cron
 - `GAMES_TOKEN_SECRET` — signs Higher Wage pair tokens
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` — donations
+- `AMBITION_EVERYWHERE_OFFLINE_DOLLARS` — campaign gifts that never went through Stripe (checks, DAF grants, wires), added to the `/ambitioneverywhere` counter
 - `RESEND_API_KEY` — confirmation and receipt emails
 - `DEMODAY_PASSWORD`, `DEMO_PASSWORD`, `DEMO_COOKIE_SECRET` — the Demo Day lookbook and partner demo gates
 - `NEXT_PUBLIC_SITE_URL`, `MARKETING_ORIGIN` — the site's own origin for absolute links

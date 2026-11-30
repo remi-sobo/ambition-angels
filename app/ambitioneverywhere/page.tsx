@@ -154,6 +154,10 @@ export default async function AmbitionEverywherePage() {
             <DonateButton campaign={CAMPAIGN_SLUG} className={pillClass("primary", "lg")}>Give to Ambition Everywhere</DonateButton>
             <span style={{ fontSize: "15px", color: "var(--muted)" }}>Ambition Angels Inc. is a 501(c)(3). EIN 87-2513010.</span>
           </div>
+          <p style={{ margin: 0, fontSize: "17px", color: "var(--charcoal)" }}>
+            Want to give more, or give through a donor-advised fund (DAF)? Please reach out to{" "}
+            <a href="mailto:shannon@ambitionangels.org?subject=Ambition%20Everywhere%20gift" style={{ fontWeight: 600 }}>shannon@ambitionangels.org</a>.
+          </p>
         </div>
       </section>
 

@@ -47,10 +47,10 @@ export default function IntroshipLauncher() {
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px 20px", border: "1px solid rgba(250,250,248,0.16)", borderRadius: "20px", padding: "18px 20px", marginTop: 6 }}>
       <span style={{ fontSize: "16px", color: "var(--cream)" }}>
         {MATCH_CONFIRMED
-          ? "A teen gets this, 50 times over, for $50. The match makes it two teens."
-          : "A teen gets this, 50 times over, for $50."}
+          ? "$50 gives a teen a full year of Ambition, with 50 careers like this one. The match makes it two teens."
+          : "$50 gives a teen a full year of Ambition, with 50 careers like this one."}
       </span>
-      <button type="button" onClick={give} className={pillClass("primary")}>Give a teen 50 careers</button>
+      <button type="button" onClick={give} className={pillClass("primary")}>Give a teen a year of Ambition</button>
     </div>
   );
 

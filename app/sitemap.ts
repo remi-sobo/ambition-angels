@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/impact", priority: 0.8 },
     { path: "/schools", priority: 0.9 },
     { path: "/donate", priority: 0.9 },
+    { path: "/ambitioneverywhere", priority: 0.9 },
     { path: "/companies", priority: 0.7 },
     { path: "/guides", priority: 0.7 },
     { path: "/students", priority: 0.7 },

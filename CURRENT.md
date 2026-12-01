@@ -1,0 +1,33 @@
+# CURRENT.md
+
+The live state of the Ambition Angels website repo. Read "Where we are right now" and "Open" at the start of every session. Update this file at the end of any session that ships a change: move the item to "Recently shipped" with its date and PR number, and keep "Where we are right now" to a few lines.
+
+Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here is guessed; where something is unknown it says so.
+
+## Where we are right now
+
+- The repo split is done. Since November 25, 2026 (PR #634) this repo holds only the website, the teen games, the career library and the website admin. BloomOS lives in `remi-sobo/bloomos`. The line between them is `specs/bloomos-repo-split.md`.
+- Split phase 4 (cleanup) is due 30 days after split day, so around December 25, 2026. It drops the website tables still sitting in the BloomOS database. See the phase 4 section of `specs/bloomos-repo-split.md`.
+- The 2026 end of year campaign page is live at `/ambitioneverywhere` (PRs #642, #643).
+- In flight: `specs/ai-output-checks.md`, the fix spec for AI text the website shows or sends without review (Part C1 of `specs/ai-surface-inventory.md`). Spec merged December 1 (PR #641). Build not started as far as git shows.
+
+## Open
+
+- [ ] Build `specs/ai-output-checks.md`.
+- [ ] Split phase 4 cleanup, around December 25, 2026.
+- [ ] Fix Stripe eager-init in `/api/create-payment-intent` (from `TODO.md`).
+- [ ] Move website admin auth to opaque session tokens when server-side revocation is needed (from `TODO.md`).
+
+## Open decisions
+
+None recorded yet. Add them here as they come up, with the date and who decides.
+
+## Recently shipped
+
+- 2026-12-01 Spec: AI output checks on the website (#641)
+- 2026-11-30 Ambition Everywhere: DAF line and clearer $50 = one teen copy (#643)
+- 2026-11-30 Ambition Everywhere: 2026 end of year campaign page (#642)
+- 2026-11-27 Spec: AI surface inventory, read-only diagnostic (#557)
+- 2026-11-25 Repo trimmed to the website (#634) and split day runbook (#633)
+- 2026-11-24 Page views counted once in `site_daily_stats` (#631)
+- 2026-11-23 Website numbers flow into BloomOS metrics (#630); website admin at ambitionangels.org/admin (#625); website forms go to BloomOS intake (#623)

@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the Ambition Angels website: the public pages, the teen games, the career library and a small website admin. BloomOS (the operating system Ambition Angels runs on) lives in its own repo, `remi-sobo/bloomos`, at app.bloomos.org. The line between them is in `specs/bloomos-repo-split.md`: anything about the website, the games or the career library lives here; anything about people, money or programs (donors, applicants, partners, coaches, board, tasks) lives in BloomOS.
 
+## Read first
+
+`CURRENT.md` holds the live state, what is in flight and open decisions. Read "Where we are right now" and "Open" at the start of every session. At the end of any session that ships, update it: move the item to "Recently shipped" with its date and PR number.
+
 ## Commands
 
 ```bash
@@ -101,3 +105,20 @@ style={{
 - `RESEND_API_KEY` — confirmation and receipt emails
 - `DEMODAY_PASSWORD`, `DEMO_PASSWORD`, `DEMO_COOKIE_SECRET` — the Demo Day lookbook and partner demo gates
 - `NEXT_PUBLIC_SITE_URL`, `MARKETING_ORIGIN` — the site's own origin for absolute links
+
+## Remi's brain
+
+Remi's context lives in the private repo `remi-sobo/remi-brain`: who he is, how he works, his voice, and every life and work area. This repo's own rules win on anything about this codebase. The brain wins on who Remi is and how he wants to work.
+
+- At session start, if remi-brain is not already in the session, attach it (add_repo, owner `remi-sobo`, repo `remi-brain`, read access) and clone it to `~/remi-brain`. If `~/remi-brain` exists, run `git -C ~/remi-brain pull --quiet` instead.
+- Read `~/remi-brain/CLAUDE.md`, then `areas/10-ambition-angels.md`. Skip `private/` unless the task is about money or health.
+- If the brain cannot be reached, say so in one line and keep going.
+- Never copy client data, secrets or credentials into the brain.
+
+## Closing rule: brain check
+
+At the end of any session that shipped a change or settled a decision, ask Remi one question: "Anything here for the brain?" Under it, offer up to 3 specific edits, each as a file path plus the exact line to add or change. Only durable things belong there: decisions, preferences, how something works now, a lesson learned. Task status does not; that goes in this repo's `CURRENT.md`.
+
+- If Remi says yes, attach remi-brain with push access, make only the edits he approved, commit to `main` with a plain message, and push.
+- If he says no or moves on, drop it. Never commit to the brain without his yes.
+- Skip the question for sessions that shipped nothing and decided nothing.

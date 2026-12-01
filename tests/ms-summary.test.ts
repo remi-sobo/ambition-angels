@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildSummaryPrompt, SUMMARY_SYSTEM_PROMPT } from "../lib/ms/summary";
+import { acceptSummary, buildSummaryPrompt, SUMMARY_SYSTEM_PROMPT } from "../lib/ms/summary";
 
 describe("summary prompt — safety is structural", () => {
   test("the system prompt forbids deficit language explicitly", () => {
@@ -27,5 +27,28 @@ describe("summary prompt — safety is structural", () => {
     );
     expect(prompt).toContain("Write the three sentences.");
     expect(prompt).not.toContain("Work that matches");
+  });
+});
+
+describe("acceptSummary — the shared check on the summary (W3)", () => {
+  const good =
+    "You notice what people need before they say it. You stay steady when things get busy. Work where you care for others fits how you are wired.";
+
+  test("a clean three-sentence summary passes unchanged", () => {
+    expect(acceptSummary(`  ${good}  `)).toBe(good);
+  });
+
+  test("today's filter still holds: empty, too long, and deficit language are dropped", () => {
+    expect(acceptSummary("")).toBeNull();
+    expect(acceptSummary(`${good} ${"x".repeat(600)}`)).toBeNull();
+    expect(acceptSummary("You lead well. You struggle with lists. You still get it done.")).toBeNull();
+    expect(acceptSummary("You lead well. You're not a planner. You still get it done.")).toBeNull();
+    expect(acceptSummary("You lead well. Your weakness is waiting. You still get it done.")).toBeNull();
+  });
+
+  test("new rules: four sentences, an emoji, or an exclamation mark are dropped", () => {
+    expect(acceptSummary(`${good} One more sentence.`)).toBeNull();
+    expect(acceptSummary(good.replace("busy.", "busy 🌟."))).toBeNull();
+    expect(acceptSummary(good.replace("busy.", "busy!"))).toBeNull();
   });
 });

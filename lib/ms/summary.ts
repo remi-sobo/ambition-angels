@@ -1,4 +1,6 @@
 import { generateText } from "@/lib/ai/gateway";
+import { checkPlainText, logCheckFailure, type PlainTextRules } from "@/lib/ai/check";
+import { BLOCKED_PHRASES, DEFICIT_WORDS, HYPE_WORDS } from "@/lib/ai/blocked";
 import type { TraitProfile } from "./riasec";
 
 /**
@@ -51,6 +53,29 @@ export function buildSummaryPrompt(traits: TraitProfile, topCareerTitles: string
     .join("\n");
 }
 
+/**
+ * The shared check for this surface (specs/ai-output-checks.md, W3). Enforces
+ * the prompt's hard rules in code: three sentences, no emoji, no exclamation
+ * marks, nothing deficit-shaped or hype-shaped.
+ */
+export const SUMMARY_RULES: PlainTextRules = {
+  maxLength: 600,
+  sentences: 3,
+  noEmoji: true,
+  noExclamation: true,
+  blocked: [...BLOCKED_PHRASES, ...DEFICIT_WORDS, ...HYPE_WORDS],
+};
+
+/** A malformed or off-rule summary is dropped, not shown. */
+export function acceptSummary(text: string): string | null {
+  const result = checkPlainText(text, SUMMARY_RULES);
+  if (!result.ok) {
+    logCheckFailure("ms-summary", result.rule);
+    return null;
+  }
+  return result.value;
+}
+
 /** Returns the summary, or null — never throws into the session path. */
 export async function generateSummary(
   traits: TraitProfile,
@@ -63,11 +88,7 @@ export async function generateSummary(
       tier: "fast",
       maxTokens: 300,
     });
-    const cleaned = text.trim();
-    // Cheap structural checks; a malformed output is dropped, not shown.
-    if (!cleaned || cleaned.length > 600) return null;
-    if (/you're not|you are not|weakness|struggle|should work on/i.test(cleaned)) return null;
-    return cleaned;
+    return acceptSummary(text);
   } catch (err) {
     console.error("ms summary: generation failed (results render without it):", err);
     return null;

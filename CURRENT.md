@@ -9,6 +9,7 @@ Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here i
 - The repo split is done. Since November 25, 2026 (PR #634) this repo holds only the website, the teen games, the career library and the website admin. BloomOS lives in `remi-sobo/bloomos`. The line between them is `specs/bloomos-repo-split.md`.
 - Split phase 4 (cleanup) is due 30 days after split day, so around December 25, 2026. It drops the website tables still sitting in the BloomOS database. See the phase 4 section of `specs/bloomos-repo-split.md`.
 - The 2026 end of year campaign page is live at `/ambitioneverywhere` (PRs #642, #643).
+- The partner guide is live at `/partner-guide` (#645): a self-contained page in `app/partner-guide/html.ts`, served by `route.ts`, linking to `public/partner-guide/staff-deck.pdf`.
 - In flight: `specs/ai-output-checks.md`, the fix spec for AI text the website shows or sends without review (Part C1 of `specs/ai-surface-inventory.md`). Spec merged December 1 (PR #641). Build not started as far as git shows.
 
 ## Open
@@ -24,6 +25,7 @@ None recorded yet. Add them here as they come up, with the date and who decides.
 
 ## Recently shipped
 
+- 2026-12-01 Partner guide at /partner-guide with the staff deck PDF (#645)
 - 2026-12-01 Spec: AI output checks on the website (#641)
 - 2026-11-30 Ambition Everywhere: DAF line and clearer $50 = one teen copy (#643)
 - 2026-11-30 Ambition Everywhere: 2026 end of year campaign page (#642)

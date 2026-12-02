@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guides", priority: 0.7 },
     { path: "/students", priority: 0.7 },
     { path: "/coach", priority: 0.6 },
+    { path: "/partner-guide", priority: 0.6 },
     { path: "/founder", priority: 0.5 },
     { path: "/teens", priority: 0.7 },
     { path: "/teens/career-quiz", priority: 0.6 },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { BEATS, DONE_LINES, FEEL, LABELS, VERDICTS, type Clip } from "./introshipCyber";
 
 type Answer = { done?: boolean; pick?: number; sel?: number[]; seq?: number[]; guess?: number; text?: string; follow?: number };
@@ -66,7 +66,12 @@ function ClipCard({ clip }: { clip: Clip }) {
   );
 }
 
-export default function Introship({ footer }: { footer?: ReactNode }) {
+/** `flush` drops the card's own border and corners, for a frame that already
+ *  has them. `onProgress` reports the question on screen (-1 is the verdict
+ *  card) and whether it has been answered. */
+export default function Introship({ footer, flush = false, onProgress }: {
+  footer?: ReactNode; flush?: boolean; onProgress?: (question: number, answered: boolean) => void;
+}) {
   const [bi, setBi] = useState(0);
   const [answers, setAnswers] = useState<Record<number, Answer>>({});
   const [verdict, setVerdict] = useState<number | null>(null);
@@ -76,11 +81,13 @@ export default function Introship({ footer }: { footer?: ReactNode }) {
   const done = !!a.done;
   const set = (patch: Answer) => setAnswers((all) => ({ ...all, [bi]: { ...(all[bi] ?? {}), ...patch } }));
   const isDone = (i: number) => !!answers[i]?.done;
+  const question = verdict === null ? bi : -1;
+  useEffect(() => { onProgress?.(question, done); }, [question, done, onProgress]);
   const restart = () => { setBi(0); setAnswers({}); setVerdict(null); };
 
   if (verdict !== null) {
     return (
-      <div style={{ backgroundColor: "var(--ink)", backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)", backgroundSize: "22px 22px", color: "var(--cream)", borderRadius: "28px", padding: "44px 32px 36px", display: "flex", flexDirection: "column", gap: 18 }}>
+      <div style={{ backgroundColor: "var(--ink)", backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)", backgroundSize: "22px 22px", color: "var(--cream)", borderRadius: flush ? 0 : "28px", minHeight: flush ? "100%" : undefined, padding: "44px 32px 36px", display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ ...label, color: "var(--orange-mid)" }}>Your verdict card</div>
         <div style={{ fontFamily: "var(--font-display)", fontWeight: 900, textTransform: "uppercase", fontSize: "clamp(40px,7vw,68px)", lineHeight: 0.95 }}>I spent 8 minutes as a cybersecurity analyst.</div>
         <div style={{ fontFamily: "var(--font-display)", fontWeight: 900, textTransform: "uppercase", fontSize: "clamp(40px,7vw,68px)", lineHeight: 0.95, color: "var(--orange)" }}>My verdict: {VERDICTS[verdict]}</div>
@@ -239,7 +246,7 @@ export default function Introship({ footer }: { footer?: ReactNode }) {
   const isLast = bi === BEATS.length - 1;
 
   return (
-    <div style={{ background: "#fff", border: "1px solid var(--rule)", borderRadius: "28px", padding: "clamp(20px,4vw,28px)" }}>
+    <div style={{ background: "#fff", border: flush ? "none" : "1px solid var(--rule)", borderRadius: flush ? 0 : "28px", padding: "clamp(20px,4vw,28px)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, marginBottom: 12, flexWrap: "wrap" }}>
         <div style={{ ...label, color: "var(--muted)" }}>Question {bi + 1} of {BEATS.length} · {LABELS[bi]}</div>
         <div style={{ fontSize: "13px", color: "var(--muted)" }}>About {left} min left</div>
@@ -269,7 +276,7 @@ export default function Introship({ footer }: { footer?: ReactNode }) {
       {action && <div style={{ marginBottom: 18 }}>{action}</div>}
 
       {done && b.t !== "verdict" && "real" in b && (
-        <div style={{ background: "var(--ink)", color: "var(--cream)", borderRadius: "20px", padding: "22px 22px 20px", marginBottom: 16 }}>
+        <div data-introship-result style={{ background: "var(--ink)", color: "var(--cream)", borderRadius: "20px", padding: "22px 22px 20px", marginBottom: 16 }}>
           <div style={{ ...label, color: "var(--orange-mid)", marginBottom: 8 }}>The real</div>
           <div style={{ fontFamily: "var(--font-heading)", fontSize: "20px", fontWeight: 700, lineHeight: 1.3, marginBottom: 10 }}>{resultHead}</div>
           {pay}
@@ -292,7 +299,7 @@ export default function Introship({ footer }: { footer?: ReactNode }) {
         </div>
       )}
 
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--rule)", paddingTop: 18, marginTop: 18 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--rule)", paddingTop: 18, marginTop: 18, ...(flush && { position: "sticky" as const, bottom: 0, background: "#fff", paddingBottom: 14, marginBottom: "calc(-1 * clamp(20px,4vw,28px))" }) }}>
         <button type="button" onClick={() => bi > 0 && setBi(bi - 1)} style={{ border: "1.5px solid var(--gray-mid)", background: "#fff", color: "var(--ink)", fontFamily: "var(--font-heading)", fontSize: "15px", fontWeight: 600, padding: "12px 22px", minHeight: 48, borderRadius: "999px", cursor: "pointer", visibility: bi > 0 ? "visible" : "hidden" }}>Back</button>
         {!isLast && (
           <button type="button" onClick={() => done && setBi(bi + 1)} disabled={!done} style={pillBtn(done)}>{bi === BEATS.length - 2 ? "Last question" : "Next question"}</button>

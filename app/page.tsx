@@ -3,7 +3,7 @@ import Link from "next/link";
 import HeroCarousel from "@/components/site/HeroCarousel";
 import PillCTA from "@/components/site/PillCTA";
 import ScreenGuideDashboard from "@/components/site/screens/ScreenGuideDashboard";
-import ScreenIntroship from "@/components/site/screens/ScreenIntroship";
+import ScreenIntroshipLive from "@/components/site/screens/ScreenIntroshipLive";
 import { STATS } from "@/lib/stats";
 
 const steps = [
@@ -74,11 +74,11 @@ export default function Home() {  return (
             <div>
               <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 14px" }}>What students see</p>
               <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(30px,3.6vw,44px)", letterSpacing: "-0.02em", lineHeight: "1.15", color: "var(--cream)", margin: "0 0 18px" }}>A real career in 8 to 10 minutes.</h2>
-              <p style={{ fontSize: "17px", lineHeight: "1.6", color: "var(--gray-mid)", margin: "0 0 28px", maxWidth: "460px" }}>What the job is, what a day looks like, and what it pays. On a school computer during class, or on their phone anywhere else.</p>
+              <p style={{ fontSize: "17px", lineHeight: "1.6", color: "var(--gray-mid)", margin: "0 0 28px", maxWidth: "460px" }}>What the job is, what a day looks like, and what it pays. On a school computer during class, or on their phone anywhere else. Try one right here: cybersecurity, built with Twilio and Zaira Delgado, who does the job there.</p>
               <Link href="/curriculum" style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "16px", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Explore all 50 careers →</Link>
             </div>
             <div style={{ minWidth: "0" }}>
-              <ScreenIntroship device="laptop" onDark={true} caption="" />
+              <ScreenIntroshipLive />
             </div>
           </div>
           <div className="aa-hide-phone" style={{ maxWidth: "1240px", margin: "clamp(48px,6vw,72px) auto 0", padding: "0 clamp(20px,4vw,48px)" }}>

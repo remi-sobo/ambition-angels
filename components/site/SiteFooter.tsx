@@ -11,6 +11,8 @@ const links = [
   { href: "/how-it-works", label: "How It Works" },
   { href: "/curriculum", label: "Careers" },
   { href: "/schools", label: "Schools & Programs" },
+  // A route handler page, not an App Router page: plain <a>, not <Link>.
+  { href: "/partner-guide", label: "Partner Guide", plain: true },
   { href: "/impact", label: "Impact" },
   { href: "/donate", label: "Donate" },
   { href: "/companies", label: "For Companies" },
@@ -83,11 +85,17 @@ export default function SiteFooter() {
         <div>
           <h3 style={colHead}>Navigate</h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "12px 24px" }}>
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className="aa-footer__link">
-                {l.label}
-              </Link>
-            ))}
+            {links.map((l) =>
+              "plain" in l ? (
+                <a key={l.href} href={l.href} className="aa-footer__link">
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.href} href={l.href} className="aa-footer__link">
+                  {l.label}
+                </Link>
+              ),
+            )}
           </div>
         </div>
         <div>

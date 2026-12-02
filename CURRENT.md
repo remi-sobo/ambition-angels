@@ -25,6 +25,7 @@ None recorded yet. Add them here as they come up, with the date and who decides.
 
 ## Recently shipped
 
+- 2026-12-01 Partner guide linked from /schools and the site footer (#647)
 - 2026-12-01 Partner guide at /partner-guide with the staff deck PDF (#645)
 - 2026-12-01 Spec: AI output checks on the website (#641)
 - 2026-11-30 Ambition Everywhere: DAF line and clearer $50 = one teen copy (#643)

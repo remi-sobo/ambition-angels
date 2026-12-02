@@ -28,7 +28,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 **App Router** — all routes live under `app/`. The root layout (`app/layout.tsx`) wraps pages with `<SiteHeader>` and `<SiteFooter>` (`components/site/`) via `components/SiteChrome.tsx`, which skips that chrome for standalone routes (`/admin`, `/teens/*` game screens, `/ygb`, `/update/koshland`).
 
 **Public pages (site v2, specs/site-redesign-v2.md):** the ten redesigned pages were ported from a design canvas and keep its inline styles on top of the brand CSS variables. Shared pieces live in `components/site/` (`PillCTA`, `NumberedBlock`, `StatBar`, `Fit`, and the HTML product mockups in `screens/`); tokens, hover classes (`.hv-*`), breakpoints and the header/footer styles live in `app/site.css`. Each redesigned page wraps itself in `.aa-page`, which clears the fixed header.
-- `/` — homepage; "What students see" runs the cybersecurity introship from `app/ambitioneverywhere/` live in a laptop frame (`components/site/screens/ScreenIntroshipLive.tsx`)
+- `/` — homepage; "What students see" runs the cybersecurity introship from `app/ambitioneverywhere/` live in a laptop frame (`components/site/screens/ScreenIntroshipLive.tsx`); `components/site/CampaignPopup.tsx` teases `/ambitioneverywhere` once a week per visitor until the campaign ends
 - `/how-it-works` — the platform (`/the-app` 308s here)
 - `/curriculum` — "Careers": 50 introships with a category filter (client component, data inline); the 19 with a `slug` link to `/curriculum/[slug]`, driven by `lib/internships.ts`. `/careers` 308s here.
 - `/schools` — schools and programs pitch; `#start` holds `SchoolsInquiryForm` (→ `/api/schools-inquiry`)

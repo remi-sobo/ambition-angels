@@ -15,6 +15,8 @@ export const CAMPAIGN_SLUG = "ambition-everywhere";
 export const MATCH_CONFIRMED = true;
 export const MATCH_DOLLARS = 50_000;
 export const MATCH_ENDS_LABEL = "December 31";
+/** Midnight Pacific at the end of December 31: the homepage popup stops. */
+export const CAMPAIGN_ENDS = Date.parse("2027-01-01T08:00:00Z");
 
 /** One teen, a full year of Ambition (all 50 introships). */
 export const DOLLARS_PER_TEEN = 50;

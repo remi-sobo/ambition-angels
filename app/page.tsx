@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import CampaignPopup from "@/components/site/CampaignPopup";
 import HeroCarousel from "@/components/site/HeroCarousel";
 import PillCTA from "@/components/site/PillCTA";
 import ScreenGuideDashboard from "@/components/site/screens/ScreenGuideDashboard";
@@ -32,6 +33,7 @@ const stats = [
 
 export default function Home() {  return (
     <>
+      <CampaignPopup />
       <div className="aa-page aa-home" style={{ fontFamily: "var(--font-body)", color: "var(--ink)", background: "var(--paper)", overflowX: "clip" }}>
         <section style={{ background: "var(--cream)", overflow: "hidden" }}>
           <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "var(--hero-pad)", display: "grid", gridTemplateColumns: "var(--hero-cols)", gap: "clamp(32px,4vw,64px)", alignItems: "center" }}>

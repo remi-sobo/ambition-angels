@@ -303,7 +303,7 @@ details.q .a{padding:0 0 18px;display:grid;gap:10px}
         <li><input type="checkbox" id="c5"><label for="c5">Share any student career-interest data so Ambition can fill gaps <span class="owner">Admin</span></label></li>
         <li><input type="checkbox" id="c6"><label for="c6">Hold the staff walkthrough with Ambition (use the staff deck) <span class="owner">Everyone</span></label></li>
         <li><input type="checkbox" id="c7"><label for="c7">Every guide completes one introship themselves <span class="owner">Guides</span></label></li>
-        <li><input type="checkbox" id="c8"><label for="c8">Send the family note (section 11) <span class="owner">Admin</span></label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">Send the family note (section 12) <span class="owner">Admin</span></label></li>
       </ul></div>
       <div class="phase"><h3>Week 1 <small>Launch</small></h3><ul class="check">
         <li><input type="checkbox" id="c9"><label for="c9">Run the launch session, with Ambition there if you’d like <span class="owner">Guides</span></label></li>

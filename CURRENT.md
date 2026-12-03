@@ -10,7 +10,7 @@ Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here i
 - Split phase 4 (cleanup) is due 30 days after split day, so around December 25, 2026. It drops the website tables still sitting in the BloomOS database. See the phase 4 section of `specs/bloomos-repo-split.md`.
 - The 2026 end of year campaign page is live at `/ambitioneverywhere` (PRs #642, #643).
 - The partner guide is live at `/partner-guide` (#645): a self-contained page in `app/partner-guide/html.ts`, served by `route.ts`, linking to `public/partner-guide/staff-deck.pdf`.
-- In flight: `specs/ai-output-checks.md`, the fix spec for AI text the website shows or sends without review (Part C1 of `specs/ai-surface-inventory.md`). Spec merged December 1 (PR #641). Build not started as far as git shows.
+- In flight: `specs/ai-output-checks.md`, the fix spec for AI text the website shows or sends without review (Part C1 of `specs/ai-surface-inventory.md`). Spec merged December 1 (PR #641). Phase 1 (shared check, escaping, summary on the check) shipped December 3 (#648). Phase 2 (room host email) in review.
 
 ## Open
 
@@ -25,6 +25,7 @@ None recorded yet. Add them here as they come up, with the date and who decides.
 
 ## Recently shipped
 
+- 2026-12-03 AI output checks phase 1: shared check, HTML escaping, Built For summary on the check (#648)
 - 2026-12-02 Homepage popup that teases Ambition Everywhere, through December 31 (#650)
 - 2026-12-02 Homepage plays the cybersecurity introship in the laptop screen (#649)
 - 2026-12-01 Partner guide linked from /schools and the site footer (#647)

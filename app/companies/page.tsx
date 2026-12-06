@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import PageVisitedEvent from "@/components/PageVisitedEvent";
 import PillCTA from "@/components/site/PillCTA";
+import ScreenIntroshipLive from "@/components/site/screens/ScreenIntroshipLive";
 import CompaniesContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -17,7 +18,13 @@ const ways = [
   { n: "04", t: "Coach a young person.", b: "Your people spend about five hours, virtually, helping one young person get into the field they work in." },
 ].map((w, i) => ({ ...w, cta: i === 3 ? "Become a coach" : "Talk to us", href: i === 3 ? "#coach" : "#start", bg: i === 3 ? "var(--ink)" : "var(--paper)", border: i === 3 ? "var(--ink)" : "var(--rule)", head: i === 3 ? "var(--cream)" : "var(--ink)", body: i === 3 ? "var(--gray-mid)" : "var(--charcoal)" }));
 
-const founding = { eyebrow: "Founding partner", name: "Twilio", body: "Five Twilio employees told us the ins and outs of their careers. We turned that into introships that thousands of young people will come into contact with." };
+const founding = {
+  eyebrow: "Founding partner: Twilio",
+  h2: "Here's one we built with Twilio.",
+  body: "Five Twilio employees told us the ins and outs of their careers. We turned that into introships that thousands of young people will come into contact with.",
+  example: "This is the cybersecurity one, built with Zaira Delgado, who does the job at Twilio. Play it the way a student would.",
+  cta: "Build one with your team",
+};
 
 const takes = { eyebrow: "What it takes", h2: "One session. About 90 minutes.", body: "Your people join a video call and talk about the work they do. No prep and no travel. It fits inside a volunteer week or a team meeting. We handle the rest." };
 
@@ -101,13 +108,18 @@ export default function CompaniesPage() {  return (
             </figure>
           </div>
         </section>
-        <section aria-label="Founding partner" style={{ background: "var(--paper)", borderBottom: "1px solid var(--rule)", padding: "clamp(28px,3.5vw,40px) 0" }}>
-          <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(20px,4vw,32px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px clamp(32px,5vw,64px)" }}>
-            <div style={{ flexShrink: "0" }}>
-              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 6px" }}>{founding.eyebrow}</p>
-              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "28px", letterSpacing: "-0.01em", lineHeight: "1.1", color: "var(--ink)", margin: "0" }}>{founding.name}</p>
+        <section id="twilio" aria-label="Founding partner: Twilio" style={{ background: "var(--paper)", borderBottom: "1px solid var(--rule)", padding: "clamp(64px,8vw,104px) 0" }}>
+          <div className="aa-introship-split" style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 clamp(20px,4vw,48px)", gap: "clamp(32px,5vw,72px)", alignItems: "center" }}>
+            <div>
+              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 14px" }}>{founding.eyebrow}</p>
+              <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(30px,3.6vw,44px)", letterSpacing: "-0.02em", lineHeight: "1.15", color: "var(--ink)", margin: "0 0 18px" }}>{founding.h2}</h2>
+              <p style={{ fontSize: "17px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0 0 16px", maxWidth: "460px", textWrap: "pretty" }}>{founding.body}</p>
+              <p style={{ fontSize: "17px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0 0 28px", maxWidth: "460px", textWrap: "pretty" }}>{founding.example}</p>
+              <a href="#start" style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "16px", color: "var(--orange)", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>{founding.cta}{" →"}</a>
             </div>
-            <p style={{ flex: "1 1 320px", maxWidth: "640px", fontSize: "16px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0", textWrap: "pretty" }}>{founding.body}</p>
+            <div style={{ minWidth: "0" }}>
+              <ScreenIntroshipLive source="companies" cta={<PillCTA href="#start">Build one with your team</PillCTA>} />
+            </div>
           </div>
         </section>
         <section style={{ background: "var(--cream)", padding: "clamp(64px,7vw,96px) 0" }}>

@@ -285,6 +285,11 @@
     --adult-cols: minmax(0, 1.3fr) minmax(0, 0.7fr);
   }
 }
+/* /companies: text beside the playable introship from 1000px up. */
+.aa-introship-split { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 1000px) {
+  .aa-introship-split { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); }
+}
 /* The playable introship in its laptop frame (ScreenIntroshipLive). */
 .aa-live {
   background: #1a1a1a;

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { trackEvent } from "@/lib/analytics";
+import { MATCH_CONFIRMED, MATCH_ENDS_LABEL } from "@/lib/campaign/ambitionEverywhere";
 import {
   Elements,
   CardElement,
@@ -33,6 +34,14 @@ const PRESETS = [
   { amount: 1000,  label: "$1,000", desc: "Career exposure for a full classroom" },
 ];
 
+// Ambition Everywhere giving levels: $50 is one teen for a full year.
+const CAMPAIGN_PRESETS = [
+  { amount: 50,    label: "$50",    desc: "One teen, a full year" },
+  { amount: 250,   label: "$250",   desc: "Five teens" },
+  { amount: 1250,  label: "$1,250", desc: "A homeroom of 25" },
+  { amount: 5000,  label: "$5,000", desc: "A program of 100" },
+];
+
 // Processing-fee gross-up so the org nets the donor's intended amount.
 const FEE_PCT = 0.029;
 const FEE_FIXED = 0.3;
@@ -43,15 +52,20 @@ const fmtUsd = (n: number) =>
 
 interface FormProps {
   onClose: () => void;
+  campaign?: "ambition-everywhere";
+  initialAmount?: number;
 }
 
-function DonateForm({ onClose }: FormProps) {
+function DonateForm({ onClose, campaign, initialAmount }: FormProps) {
   const stripe = useStripe();
   const elements = useElements();
+  const presets = campaign ? CAMPAIGN_PRESETS : PRESETS;
+  const startAmount = initialAmount ?? (campaign ? 50 : 100);
+  const startIsPreset = presets.some((p) => p.amount === startAmount);
 
-  const [amount, setAmount] = useState<number>(100);
-  const [customAmount, setCustomAmount] = useState("");
-  const [useCustom, setUseCustom] = useState(false);
+  const [amount, setAmount] = useState<number>(startAmount);
+  const [customAmount, setCustomAmount] = useState(startIsPreset ? "" : String(startAmount));
+  const [useCustom, setUseCustom] = useState(!startIsPreset);
   const [recurring, setRecurring] = useState(false);
   const [coverFee, setCoverFee] = useState(false);
   const [firstName, setFirstName] = useState("");
@@ -119,7 +133,7 @@ function DonateForm({ onClose }: FormProps) {
         const res = await fetch("/api/create-payment-intent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: amt, name: ev.payerName, email: ev.payerEmail, recurring: false }),
+          body: JSON.stringify({ amount: amt, name: ev.payerName, email: ev.payerEmail, recurring: false, campaign }),
         });
         const data = await res.json();
         if (!res.ok) { ev.complete("fail"); setError(data.error || "Payment failed"); return; }
@@ -145,7 +159,7 @@ function DonateForm({ onClose }: FormProps) {
         setError(err instanceof Error ? err.message : "Payment failed");
       }
     });
-  }, [stripe, finalize]);
+  }, [stripe, finalize, campaign]);
 
   // Keep the wallet sheet's total in sync with the chosen amount.
   useEffect(() => {
@@ -178,7 +192,7 @@ function DonateForm({ onClose }: FormProps) {
           const res = await fetch("/api/create-payment-intent", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: chargedAmount, name: fullName, email, recurring: true, paymentMethodId: paymentMethod!.id }),
+            body: JSON.stringify({ amount: chargedAmount, name: fullName, email, recurring: true, paymentMethodId: paymentMethod!.id, campaign }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "Failed to set up subscription");
@@ -195,7 +209,7 @@ function DonateForm({ onClose }: FormProps) {
           const res = await fetch("/api/create-payment-intent", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: chargedAmount, name: fullName, email, recurring: false }),
+            body: JSON.stringify({ amount: chargedAmount, name: fullName, email, recurring: false, campaign }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "Failed to create payment");
@@ -216,7 +230,7 @@ function DonateForm({ onClose }: FormProps) {
         setLoading(false);
       }
     },
-    [stripe, elements, chargedAmount, firstName, lastName, email, recurring, finalize]
+    [stripe, elements, chargedAmount, firstName, lastName, email, recurring, finalize, campaign]
   );
 
   // Success screen
@@ -282,7 +296,7 @@ function DonateForm({ onClose }: FormProps) {
 
       {/* 2×2 preset grid */}
       <div className="grid grid-cols-2 gap-2">
-        {PRESETS.map(({ amount: a, label, desc }) => (
+        {presets.map(({ amount: a, label, desc }) => (
           <button
             key={a}
             type="button"
@@ -482,9 +496,11 @@ function DonateForm({ onClose }: FormProps) {
 
 interface Props {
   onClose: () => void;
+  campaign?: "ambition-everywhere";
+  initialAmount?: number;
 }
 
-export default function DonateModal({ onClose }: Props) {
+export default function DonateModal({ onClose, campaign, initialAmount }: Props) {
   const [stripePromise, setStripePromise] = useState<Promise<Stripe | null> | null>(null);
   const [stripeKeyMissing, setStripeKeyMissing] = useState(false);
 
@@ -523,7 +539,11 @@ export default function DonateModal({ onClose }: Props) {
               Give <span className="text-orange">today.</span>
             </h2>
             <p className="text-gray-warm text-sm leading-relaxed mt-2 max-w-xs">
-              Every dollar helps a young person explore careers before they have to choose one. 100% free for every student who needs it.
+              {campaign
+                ? MATCH_CONFIRMED
+                  ? `Ambition Everywhere. Every gift through ${MATCH_ENDS_LABEL} is matched.`
+                  : "Ambition Everywhere. Career exposure for every teen, wherever they already are."
+                : "Every dollar helps a young person explore careers before they have to choose one. 100% free for every student who needs it."}
             </p>
           </div>
           <button
@@ -551,7 +571,7 @@ export default function DonateModal({ onClose }: Props) {
             </div>
           ) : (
             <Elements stripe={stripePromise}>
-              <DonateForm onClose={onClose} />
+              <DonateForm onClose={onClose} campaign={campaign} initialAmount={initialAmount} />
             </Elements>
           )}
         </div>

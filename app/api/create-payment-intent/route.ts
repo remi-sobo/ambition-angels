@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { isCampaignSlug } from "@/lib/campaign/ambitionEverywhere";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2026-03-25.dahlia",
@@ -13,7 +14,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Too many requests. Please try again in a few minutes." }, { status: 429 });
   }
 
-  const { amount, name, email, recurring, paymentMethodId } = await req.json();
+  const { amount, name, email, recurring, paymentMethodId, campaign } = await req.json();
+  // Only known campaigns are written to Stripe, so the page counter can trust the tag.
+  const campaignMeta: Record<string, string> = isCampaignSlug(campaign) ? { campaign } : {};
 
   if (!amount || amount < 1) {
     return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
@@ -28,7 +31,7 @@ export async function POST(req: NextRequest) {
         amount: amountCents,
         currency: "usd",
         receipt_email: email || undefined,
-        metadata: { name: name || "", email: email || "", type: "one-time" },
+        metadata: { name: name || "", email: email || "", type: "one-time", ...campaignMeta },
       });
 
       return NextResponse.json({ clientSecret: paymentIntent.client_secret });
@@ -90,7 +93,7 @@ export async function POST(req: NextRequest) {
           save_default_payment_method: "on_subscription",
         },
         expand: ["latest_invoice"],
-        metadata: { name: name || "", email: email || "", type: "recurring" },
+        metadata: { name: name || "", email: email || "", type: "recurring", ...campaignMeta },
       });
 
       const invoice = subscription.latest_invoice as Stripe.Invoice;

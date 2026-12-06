@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is the Ambition Angels website: the public pages, the teen games, the career library and a small website admin. BloomOS (the operating system Ambition Angels runs on) lives in its own repo, `remi-sobo/bloomos`, at app.bloomos.org. The line between them is in `specs/bloomos-repo-split.md`: anything about the website, the games or the career library lives here; anything about people, money or programs (donors, applicants, partners, coaches, board, tasks) lives in BloomOS.
 
+## Read first
+
+`CURRENT.md` holds the live state, what is in flight and open decisions. Read "Where we are right now" and "Open" at the start of every session. At the end of any session that ships, update it: move the item to "Recently shipped" with its date and PR number.
+
 ## Commands
 
 ```bash
@@ -24,7 +28,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 **App Router** — all routes live under `app/`. The root layout (`app/layout.tsx`) wraps pages with `<SiteHeader>` and `<SiteFooter>` (`components/site/`) via `components/SiteChrome.tsx`, which skips that chrome for standalone routes (`/admin`, `/teens/*` game screens, `/ygb`, `/update/koshland`).
 
 **Public pages (site v2, specs/site-redesign-v2.md):** the ten redesigned pages were ported from a design canvas and keep its inline styles on top of the brand CSS variables. Shared pieces live in `components/site/` (`PillCTA`, `NumberedBlock`, `StatBar`, `Fit`, and the HTML product mockups in `screens/`); tokens, hover classes (`.hv-*`), breakpoints and the header/footer styles live in `app/site.css`. Each redesigned page wraps itself in `.aa-page`, which clears the fixed header.
-- `/` — homepage
+- `/` — homepage; "What students see" runs the cybersecurity introship from `app/ambitioneverywhere/` live in a laptop frame (`components/site/screens/ScreenIntroshipLive.tsx`); `components/site/CampaignPopup.tsx` teases `/ambitioneverywhere` once a week per visitor until the campaign ends
 - `/how-it-works` — the platform (`/the-app` 308s here)
 - `/curriculum` — "Careers": 50 introships with a category filter (client component, data inline); the 19 with a `slug` link to `/curriculum/[slug]`, driven by `lib/internships.ts`. `/careers` 308s here.
 - `/schools` — schools and programs pitch; `#start` holds `SchoolsInquiryForm` (→ `/api/schools-inquiry`)
@@ -33,6 +37,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 - `/impact` — impact metrics and evidence base
 - `/about` — story, board of directors, advisory board (static data inline, photos in `public/images`)
 - `/donate` — Stripe donation flow (`DonateButton` → `DonateModal`); GiveButter has been removed
+- `/ambitioneverywhere` — the 2026 end of year campaign (any casing of `/AmbitionEverywhere` 308s here in `middleware.ts`). The cybersecurity introship made with Twilio plays in a popout (`app/ambitioneverywhere/`, clips in `public/ambition-everywhere/`). Campaign numbers and the `MATCH_CONFIRMED` flag live in `lib/campaign/ambitionEverywhere.ts`; gifts from the page carry `metadata.campaign` in Stripe and the teens counter adds them up (`ambitionEverywhere.server.ts`, revalidated every 5 minutes) plus `AMBITION_EVERYWHERE_OFFLINE_DOLLARS`.
 - `/coach` — Ambition Coach volunteer sign-up
 - `/founder` — founder profile
 - `/program-partners` — outreach page (noindex, not linked from nav)
@@ -96,6 +101,24 @@ style={{
 - `CRON_SECRET` — the outbox retry cron
 - `GAMES_TOKEN_SECRET` — signs Higher Wage pair tokens
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` — donations
+- `AMBITION_EVERYWHERE_OFFLINE_DOLLARS` — campaign gifts that never went through Stripe (checks, DAF grants, wires), added to the `/ambitioneverywhere` counter
 - `RESEND_API_KEY` — confirmation and receipt emails
 - `DEMO_PASSWORD`, `DEMO_COOKIE_SECRET` — the partner demo gate
 - `NEXT_PUBLIC_SITE_URL`, `MARKETING_ORIGIN` — the site's own origin for absolute links
+
+## Remi's brain
+
+Remi's context lives in the private repo `remi-sobo/remi-brain`: who he is, how he works, his voice, and every life and work area. This repo's own rules win on anything about this codebase. The brain wins on who Remi is and how he wants to work.
+
+- At session start, if remi-brain is not already in the session, attach it (add_repo, owner `remi-sobo`, repo `remi-brain`, read access) and clone it to `~/remi-brain`. If `~/remi-brain` exists, run `git -C ~/remi-brain pull --quiet` instead.
+- Read `~/remi-brain/CLAUDE.md`, then `areas/10-ambition-angels.md`. Skip `private/` unless the task is about money or health.
+- If the brain cannot be reached, say so in one line and keep going.
+- Never copy client data, secrets or credentials into the brain.
+
+## Closing rule: brain check
+
+At the end of any session that shipped a change or settled a decision, ask Remi one question: "Anything here for the brain?" Under it, offer up to 3 specific edits, each as a file path plus the exact line to add or change. Only durable things belong there: decisions, preferences, how something works now, a lesson learned. Task status does not; that goes in this repo's `CURRENT.md`.
+
+- If Remi says yes, attach remi-brain with push access, make only the edits he approved, commit to `main` with a plain message, and push.
+- If he says no or moves on, drop it. Never commit to the brain without his yes.
+- Skip the question for sessions that shipped nothing and decided nothing.

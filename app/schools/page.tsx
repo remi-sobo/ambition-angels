@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import SchoolsInquiryForm from "@/components/SchoolsInquiryForm";
-import PillCTA from "@/components/site/PillCTA";
+import PillCTA, { pillClass } from "@/components/site/PillCTA";
 import ScreenAdmin from "@/components/site/screens/ScreenAdmin";
 import ScreenCareerLibrary from "@/components/site/screens/ScreenCareerLibrary";
 import ScreenGuideDashboard from "@/components/site/screens/ScreenGuideDashboard";
@@ -119,6 +119,18 @@ export default function SchoolsPage() {  return (
               </div>
             </div>
             <ScreenJoinCode />
+          </div>
+        </section>
+        <section style={{ background: "var(--cream)", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)", padding: "clamp(72px,8vw,96px) 0" }}>
+          <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 clamp(20px,4vw,32px)", textAlign: "center" }}>
+            <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 16px" }}>Partner guide</p>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(30px,3.6vw,40px)", letterSpacing: "-0.02em", lineHeight: "1.15", margin: "0 0 20px", color: "var(--ink)", textWrap: "balance" }}>See exactly how it runs in your program.</h2>
+            <p style={{ fontSize: "18px", lineHeight: "1.65", color: "var(--muted)", margin: "0 0 32px" }}>The ways schools and programs build Ambition in, what each person does, a six-week launch plan, ready-to-use templates, and answers to the questions partners ask. Share it with your team.</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+              {/* /partner-guide is a route handler page, so plain links, not next/link. */}
+              <a href="/partner-guide" className={pillClass("primary", "lg")}>Read the partner guide</a>
+              <a href="/partner-guide/staff-deck.pdf" target="_blank" rel="noopener noreferrer" className={pillClass("secondary", "lg")}>Staff deck (PDF)</a>
+            </div>
           </div>
         </section>
         <section id="start" style={{ background: "var(--ink)", backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px)", backgroundSize: "22px 22px", padding: "clamp(80px,9vw,112px) 0" }}>

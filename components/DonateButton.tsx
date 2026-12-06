@@ -1,14 +1,15 @@
 "use client";
 
-import { useDonateModal } from "@/components/DonateModalProvider";
+import { useDonateModal, type DonateOptions } from "@/components/DonateModalProvider";
 import { trackEvent } from "@/lib/analytics";
 
-interface Props {
+interface Props extends DonateOptions {
   className?: string;
+  style?: React.CSSProperties;
   children?: React.ReactNode;
 }
 
-export default function DonateButton({ className, children }: Props) {
+export default function DonateButton({ className, style, children, campaign, amount }: Props) {
   const { openModal } = useDonateModal();
   const handleClick = () => {
     // "Become an Angel" framed CTAs get a more specific second event
@@ -17,10 +18,10 @@ export default function DonateButton({ className, children }: Props) {
       trackEvent("become_angel_clicked");
     }
     // openModal itself fires donate_button_clicked
-    openModal();
+    openModal(campaign || amount ? { campaign, amount } : undefined);
   };
   return (
-    <button onClick={handleClick} className={className}>
+    <button type="button" onClick={handleClick} className={className} style={style}>
       {children ?? "Donate Now"}
     </button>
   );

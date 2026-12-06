@@ -25,6 +25,7 @@ None recorded yet. Add them here as they come up, with the date and who decides.
 
 ## Recently shipped
 
+- 2026-12-06 /companies plays the Twilio cybersecurity introship under the hero (#651, awaiting merge)
 - 2026-12-02 Homepage popup that teases Ambition Everywhere, through December 31 (#650)
 - 2026-12-02 Homepage plays the cybersecurity introship in the laptop screen (#649)
 - 2026-12-01 Partner guide linked from /schools and the site footer (#647)

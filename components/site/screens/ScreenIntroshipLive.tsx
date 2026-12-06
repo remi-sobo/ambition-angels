@@ -1,15 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, type ReactNode } from "react";
 import Introship from "@/app/ambitioneverywhere/Introship";
 import PillCTA from "@/components/site/PillCTA";
 import { trackEvent } from "@/lib/analytics";
 
 /** The real cybersecurity introship, playable inside the laptop screen. The
  *  screen scrolls on its own from 640px up; on a phone it runs at full
- *  height so the page has one scroll (.aa-live in app/site.css). */
-export default function ScreenIntroshipLive() {
+ *  height so the page has one scroll (.aa-live in app/site.css).
+ *  `source` tags the analytics event; `cta` replaces the end-of-introship button. */
+export default function ScreenIntroshipLive({ source = "homepage", cta }: { source?: string; cta?: ReactNode } = {}) {
   const screenRef = useRef<HTMLDivElement>(null);
   const last = useRef({ question: 0, answered: false });
   const started = useRef(false);
@@ -20,7 +21,7 @@ export default function ScreenIntroshipLive() {
     last.current = { question, answered };
     if (!started.current) {
       started.current = true;
-      trackEvent("introship_started", { source: "homepage", career: "cybersecurity" });
+      trackEvent("introship_started", { source, career: "cybersecurity" });
     }
 
     const screen = screenRef.current;
@@ -37,7 +38,7 @@ export default function ScreenIntroshipLive() {
     if (answered && result && screen.scrollHeight > screen.clientHeight) {
       screen.scrollBy({ top: result.getBoundingClientRect().top - screen.getBoundingClientRect().top - 96, behavior: "instant" });
     }
-  }, []);
+  }, [source]);
 
   return (
     <div className="aa-live">
@@ -54,7 +55,7 @@ export default function ScreenIntroshipLive() {
           onProgress={onProgress}
           footer={
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 20px" }}>
-              <PillCTA href="/schools#start">Bring Ambition to your students</PillCTA>
+              {cta ?? <PillCTA href="/schools#start">Bring Ambition to your students</PillCTA>}
             </div>
           }
         />

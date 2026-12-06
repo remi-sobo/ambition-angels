@@ -170,6 +170,6 @@ describe("/companies page copy rules", () => {
   });
 
   test("Twilio is credited as founding partner", () => {
-    expect(page).toContain('eyebrow: "Founding partner", name: "Twilio"');
+    expect(page).toContain('eyebrow: "Founding partner: Twilio"');
   });
 });

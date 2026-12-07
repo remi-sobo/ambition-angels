@@ -61,7 +61,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 
 **Key API routes (public):**
 - `app/api/career-match/route.ts` — Claude-powered career matching. Requires `ANTHROPIC_API_KEY`.
-- `app/api/create-payment-intent`, `app/api/send-receipt` — the donor-facing half of the Stripe donation flow. `app/api/save-donation` hands the gift to BloomOS, which also receives Stripe's webhook.
+- `app/api/create-payment-intent`, `app/api/save-donation` — the donor-facing half of the Stripe donation flow. `save-donation` first checks the payment with Stripe (`lib/site/donation.ts`), then hands the gift to BloomOS with Stripe's amount and sends the donor's receipt (`lib/site/receipt.ts`). BloomOS also receives Stripe's webhook. `app/api/send-receipt` is retired and answers 404.
 
 **SEO:** `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.png` (regenerate if branding changes), and an Organization JSON-LD block in `app/layout.tsx`.
 

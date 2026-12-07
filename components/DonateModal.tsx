@@ -74,6 +74,8 @@ function DonateForm({ onClose, campaign, initialAmount }: FormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  // The card went through but the record or receipt did not: say so honestly.
+  const [receiptDelayed, setReceiptDelayed] = useState(false);
   const [otherWaysOpen, setOtherWaysOpen] = useState(false);
   const [paymentRequest, setPaymentRequest] = useState<PaymentRequest | null>(null);
 
@@ -89,24 +91,25 @@ function DonateForm({ onClose, campaign, initialAmount }: FormProps) {
       paymentId: string; isRecurring: boolean; subscriptionId?: string;
       fn: string; ln: string; em: string; amount: number;
     }) => {
-      await Promise.allSettled([
-        fetch("/api/save-donation", {
+      // The payment has already gone through at this point. If recording it or
+      // sending the receipt fails, still thank the donor, but don't promise a
+      // receipt we can't confirm.
+      let delayed = true;
+      try {
+        const res = await fetch("/api/save-donation", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             firstName: opts.fn, lastName: opts.ln, email: opts.em, amount: opts.amount,
             recurring: opts.isRecurring, stripePaymentId: opts.paymentId, subscriptionId: opts.subscriptionId,
           }),
-        }),
-        opts.em && fetch("/api/send-receipt", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: `${opts.fn} ${opts.ln}`.trim(), email: opts.em, amount: opts.amount, recurring: opts.isRecurring,
-            paymentId: opts.paymentId, subscriptionId: opts.subscriptionId,
-          }),
-        }),
-      ]);
+        });
+        const data = await res.json().catch(() => ({}));
+        delayed = !res.ok || data.receipt === "failed";
+      } catch {
+        delayed = true;
+      }
+      setReceiptDelayed(delayed);
       trackEvent("donation_completed", { amount: opts.amount, recurring: opts.isRecurring });
       setSuccess(true);
     },
@@ -251,7 +254,11 @@ function DonateForm({ onClose, campaign, initialAmount }: FormProps) {
         <p className="text-gray-warm text-base leading-relaxed mb-2 max-w-sm">
           Your gift of <strong className="text-ink">${displayAmount}</strong> is already going to work.
         </p>
-        {email && (
+        {receiptDelayed ? (
+          <p className="text-gray-warm text-sm leading-relaxed mb-8 max-w-sm">
+            Your payment went through, but we couldn&apos;t send your tax receipt just now. Write to hello@ambitionangels.org and we&apos;ll send it.
+          </p>
+        ) : email && (
           <p className="text-gray-warm text-sm leading-relaxed mb-8 max-w-sm">
             We&apos;ll send a tax receipt to <span className="text-ink font-medium">{email}</span>.
           </p>

@@ -74,7 +74,7 @@ Closest existing career-ish content: `lib/internships.ts` — 12 static internsh
 
 Resend `^6.10.0` (`package.json`), env var `RESEND_API_KEY` (`.env.example:34`). There is **no single email seam** — 16 files instantiate `new Resend(...)` themselves:
 
-- Public-site routes with inline HTML template builders: `app/api/quiz-submit/route.ts`, `send-receipt`, `apply`, `partner-waitlist`, `program-partner-signup`, `demoday/signup`, `ygb/register`, `stripe-webhook`, `save-donation`.
+- Public-site routes with inline HTML template builders: `app/api/quiz-submit/route.ts`, `lib/site/receipt.ts` (was `send-receipt`), `apply`, `partner-waitlist`, `program-partner-signup`, `demoday/signup`, `ygb/register`, `stripe-webhook`, `save-donation`.
 - BloomOS/admin: `lib/email/operator.ts` (operator digest helpers + `operatorEmailShell`), `lib/fundraising/stewardship.ts`, comms/acknowledgment routes.
 - `lib/email/templates/*.ts` — 7 template modules, all for `/meet` bookings + ygb.
 

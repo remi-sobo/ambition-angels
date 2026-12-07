@@ -60,7 +60,7 @@ The goal is two separate products with a clean line between them, plus a deliber
 | Games and career library: `app/teens`, `app/api/games`, `app/api/ms`, `lib/games`, `lib/ms` | Ambition Angels | |
 | Career curation: `app/admin/careers`, `app/api/admin/careers` | Ambition Angels | Rehomed in the website admin at ambitionangels.org/admin/careers (see 6d) |
 | Site analytics: `app/api/analytics`, `app/admin/analytics`, `app/admin/impact/analytics` | Ambition Angels | Screen rehomed at ambitionangels.org/admin/analytics |
-| Donate flow: `create-payment-intent`, `send-receipt`, `DonateModal` | Ambition Angels | The donor-facing half stays on the website |
+| Donate flow: `create-payment-intent`, `save-donation` (Stripe check and donor receipt), `DonateModal` | Ambition Angels | The donor-facing half stays on the website |
 | Form routes: `apply`, `schools-inquiry`, `program-partner-signup`, `partner-waitlist`, `coach-signup`, `ygb/register`, `demoday/signup`, `quiz-submit`, `save-donation` | Ambition Angels | Pages stay. They send to the BloomOS intake API instead of the database (see 6a) |
 | `career-match`, `demo`, `mesa`, `twilio`, `update`, `founder`, `program-partners`, `ygb` page | Ambition Angels | No BloomOS data |
 | `app/shannon`, `app/api/shannon` | Deleted | Remove in phase 2, along with its `SiteChrome` entry |
@@ -126,7 +126,7 @@ A tenant-generic BloomOS feature: "connect your website forms." Ambition Angels 
 
 ### 6b. Stripe
 
-- The website keeps checkout (`create-payment-intent`, `DonateModal`) and the donor receipt (`send-receipt`).
+- The website keeps checkout (`create-payment-intent`, `DonateModal`) and the donor receipt, which `save-donation` sends after it confirms the payment with Stripe. (`send-receipt` was retired in Dec 2026.)
 - In the Stripe dashboard, the webhook endpoint moves to `https://app.bloomos.org/api/stripe-webhook`. The route code doesn't change. It already resolves the Ambition Angels org and writes `donations` and `recurring_plans`.
 - `save-donation` stops writing to the database and sends a `donation` intake call with the donor's name.
 - Later, not in this spec: a per-org Stripe connector so any tenant can connect Stripe. Today's route is effectively that connector for one org.

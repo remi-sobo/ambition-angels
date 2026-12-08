@@ -41,7 +41,7 @@ const vision = [
 const places = ["AVID classes", "Charter school homerooms", "After-school programs", "CTE programs", "Community college programs"];
 
 const waysIn = [
-  { t: "Give four conversations", b: "Become an Ambition Coach. You meet with one student for four sessions and help them write a plan for what comes next.", cta: "Coach a student", href: "/coach" },
+  { t: "Give four conversations", b: "Become an Ambition Coach. You meet with one young adult, 18 to 24, for four sessions and help them write a plan for what comes next.", cta: "Coach a student", href: "/coach" },
   { t: "Sponsor a season", b: "Your company's name goes on a season, and your people have the first career conversation with its Students of the Season.", cta: "Talk to us", href: "/companies#start" },
   { t: "Bring it to your students", b: "Run an AVID class, a homeroom, or an after-school program? Ambition fits in 15 minutes you already have.", cta: "Bring Ambition in", href: "/schools#start" },
 ];

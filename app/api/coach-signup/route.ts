@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   let age: number | null = null;
   if (kind === "student") {
     age = /^\d{1,2}$/.test(ageRaw) ? Number(ageRaw) : null;
-    if (age === null || age < 16 || age > 30) {
+    if (age === null || age > 30) {
       return NextResponse.json({ error: "Please add your age. Ambition Coach is for ages 18 to 24." }, { status: 400 });
     }
     if (age < 18) {
@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
   if (sent.outcome === "rejected") return NextResponse.json({ error: sent.error }, { status: 400 });
   if (sent.outcome === "failed") {
     return NextResponse.json(
-      { error: "We couldn't save that. Please try again, or email hello@ambitionangels.org." },
+      { error: "We couldn't save that. Please try again, or email remi@ambitionangels.org." },
       { status: 500 },
     );
   }

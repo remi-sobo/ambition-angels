@@ -5,11 +5,11 @@ import PageVisitedEvent from "@/components/PageVisitedEvent";
 export const metadata: Metadata = {
   title: "Become an Ambition Coach",
   description:
-    "Meet four times with a student who wants to get into your field. Tell them what the work is really like. They leave with three next steps.",
+    "Meet four times with a young adult who wants to get into your field. Tell them what the work is really like. They leave with three next steps.",
   openGraph: {
     title: "Become an Ambition Coach",
     description:
-      "Meet four times with a student who wants to get into your field. Tell them what the work is really like. They leave with three next steps.",
+      "Meet four times with a young adult who wants to get into your field. Tell them what the work is really like. They leave with three next steps.",
   },
 };
 
@@ -96,10 +96,10 @@ export default function CoachPage() {
               Ambition Coach
             </div>
             <h1 className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-cream mb-6 leading-[0.95] tracking-tight uppercase">
-              Help one student understand your field.
+              Help one young adult understand your field.
             </h1>
             <p className="text-gray-mid text-lg leading-relaxed mb-10 max-w-2xl">
-              Meet four times. Tell them what the work is really like. Help them leave with three next steps.
+              Meet four times with someone 18 to 24 who wants into your field. Tell them what the work is really like, and they leave with three next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -226,7 +226,7 @@ export default function CoachPage() {
             </p>
             <p className="text-gray-mid text-sm leading-relaxed">
               Questions first? Email{" "}
-              <span className="text-cream select-all">remi@ambitionangels.org</span>
+              <a href="mailto:remi@ambitionangels.org" className="text-cream underline underline-offset-2 hover:text-orange">remi@ambitionangels.org</a>
             </p>
           </div>
           <div className="bg-white/[0.03] border border-white/10 rounded-card-lg p-6 sm:p-8">

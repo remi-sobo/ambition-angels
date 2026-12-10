@@ -25,6 +25,7 @@ None recorded yet. Add them here as they come up, with the date and who decides.
 
 ## Recently shipped
 
+- 2026-12-10 Home page gets "Where it fits" (advisory, AVID, CTE, youth programs) and the four-step path (Explore, Practice, Plan, Act, with the opportunity board marked coming next); /how-it-works "Going further" becomes the same path (#654, awaiting merge)
 - 2026-12-06 /companies plays the Twilio cybersecurity introship under the hero (#651, awaiting merge)
 - 2026-12-02 Homepage popup that teases Ambition Everywhere, through December 31 (#650)
 - 2026-12-02 Homepage plays the cybersecurity introship in the laptop screen (#649)

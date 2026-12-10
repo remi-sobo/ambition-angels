@@ -13,6 +13,13 @@ const steps = [
   { n: "03", t: "Talk with a guide.", b: "Their teacher or mentor gets a question tied to that career, so the conversation starts with something real." },
 ];
 
+const path = [
+  { t: "Explore.", k: "Introships", b: "8 to 10 minutes inside a career. Try a lot of them." },
+  { t: "Practice.", k: "Internships", b: "A month inside one career, with a real project to finish." },
+  { t: "Plan.", k: "Ambition Coach", b: "Four conversations with a professional, ending in a written plan and a first industry connection." },
+  { t: "Act.", k: "Opportunity board", b: "Coming next: real programs and internships in their community to apply for." },
+];
+
 const fits = [
   { t: "Advisory and homeroom.", b: "An introship fits inside the period, and every student in the room starts in the same place." },
   { t: "AVID.", b: "Career exploration is already part of the program. Ambition lets AVID teachers do it every week, not once a semester." },
@@ -72,10 +79,21 @@ export default function Home() {  return (
                 </li>
               ))}
             </ol>
-            <p style={{ fontFamily: "var(--font-heading)", fontWeight: "500", fontSize: "16px", lineHeight: "1.5", color: "var(--muted)", margin: "28px 0 0" }}>
-              {"When a career clicks, students can go deeper: a 30-day internship, Life Lessons on the skills every job needs, or an Ambition Coach who does the work. "}
-              <Link href="/how-it-works" style={{ fontWeight: "600", whiteSpace: "nowrap" }}>See how it works →</Link>
-            </p>
+            <div style={{ marginTop: "clamp(40px,5vw,56px)", paddingTop: "clamp(28px,3.5vw,40px)", borderTop: "1px solid var(--rule)" }}>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(22px,2.2vw,26px)", letterSpacing: "-0.01em", color: "var(--ink)", margin: "0 0 24px" }}>{"When a career clicks, there's somewhere to go next."}</h3>
+              <ol style={{ listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: "clamp(20px,2.5vw,32px)" }}>
+                {path.map((p, i) => (
+                  <li key={i} style={{ paddingTop: "16px", borderTop: "2px solid var(--orange)" }}>
+                    <p style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "18px", color: "var(--ink)", margin: "0 0 6px" }}>{p.t} <span style={{ fontWeight: "600", color: "var(--muted)" }}>{p.k}</span></p>
+                    <p style={{ fontSize: "15px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0" }}>{p.b}</p>
+                  </li>
+                ))}
+              </ol>
+              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "500", fontSize: "16px", lineHeight: "1.5", color: "var(--muted)", margin: "24px 0 0" }}>
+                {"A guide walks every step: the teacher, mentor, or program leader already in that student's life. "}
+                <Link href="/how-it-works" style={{ fontWeight: "600", whiteSpace: "nowrap" }}>See how it works →</Link>
+              </p>
+            </div>
           </div>
         </section>
         <section style={{ background: "var(--cream)", padding: "clamp(64px,8vw,104px) 0" }}>

@@ -77,17 +77,19 @@ export default function HowItWorksPage() {
         <section style={{ background: "var(--cream)", borderTop: "1px solid var(--rule)", padding: "clamp(80px,9vw,112px) 0" }}>
           <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(20px,4vw,32px)" }}>
             <div style={{ maxWidth: "680px", marginBottom: "48px" }}>
-              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 16px" }}>Going further</p>
+              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 16px" }}>The path</p>
               <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(34px,4.2vw,48px)", letterSpacing: "-0.02em", lineHeight: "1.12", margin: "0 0 20px", color: "var(--ink)" }}>{"When a career clicks, there's somewhere to go next."}</h2>
-              <p style={{ fontSize: "18px", lineHeight: "1.65", color: "var(--muted)", margin: "0" }}>Introships are the main event. These are for the students who want more.</p>
+              <p style={{ fontSize: "18px", lineHeight: "1.65", color: "var(--muted)", margin: "0" }}>Every student starts with introships. The ones who find a career they like keep going, one step at a time.</p>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: "40px" }}>
-              <NumberedBlock number="01" title="Internships.">A month inside one career, about 15 minutes a day, with a fictional employer, a manager, and a real project to finish.</NumberedBlock>
-              <NumberedBlock number="02" title="Life Lessons.">Short lessons on the skills every career needs: communication, problem-solving, and time management.</NumberedBlock>
-              <NumberedBlock number="03" title="Ambition Coach.">Four conversations with a professional in the field a student wants to enter. They leave with a written Ambition Plan and a concrete next step.</NumberedBlock>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: "40px" }}>
+              <NumberedBlock number="01" title="Explore.">Introships. 8 to 10 minutes inside a career. Try a lot of them.</NumberedBlock>
+              <NumberedBlock number="02" title="Practice.">Internships. A month inside one career, about 15 minutes a day, with a fictional employer, a manager, and a real project to finish.</NumberedBlock>
+              <NumberedBlock number="03" title="Plan.">Ambition Coach. Four conversations with a professional in the field, ending in a written Ambition Plan and a first industry connection.</NumberedBlock>
+              <NumberedBlock number="04" title="Act.">The opportunity board, coming next. Real programs and internships in their community to apply for.</NumberedBlock>
             </div>
-            <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "16px", color: "var(--ink)", margin: "48px 0 0" }}>
-              {"Ambition doesn't run the next step. Connection does. Coach is how we start that. "}
+            <p style={{ fontSize: "17px", lineHeight: "1.65", color: "var(--charcoal)", margin: "40px 0 0", maxWidth: "760px" }}>Life Lessons run alongside the whole way: short lessons on the skills every career needs, like communication and time management.</p>
+            <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "16px", color: "var(--ink)", margin: "24px 0 0", maxWidth: "760px" }}>
+              {"A guide walks every step: the teacher, mentor, or program leader already in that student's life. They see what the student did and get the next question to ask. "}
               <Link href="/companies#coach" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Become a coach →</Link>
             </p>
           </div>

@@ -13,6 +13,13 @@ const steps = [
   { n: "03", t: "Talk with a guide.", b: "Their teacher or mentor gets a question tied to that career, so the conversation starts with something real." },
 ];
 
+const fits = [
+  { t: "Advisory and homeroom.", b: "An introship fits inside the period, and every student in the room starts in the same place." },
+  { t: "AVID.", b: "Career exploration is already part of the program. Ambition lets AVID teachers do it every week, not once a semester." },
+  { t: "CTE pathways.", b: "Students see the jobs inside their pathway, and the ones next to it, before they commit." },
+  { t: "Youth programs.", b: "Nonprofits run it on their own schedule with the same guide dashboard." },
+];
+
 const featured = [
   { name: "Registered Nurse", img: "/images/site/illus/registered-nurse-future.webp", href: "/curriculum/nursing" },
   { name: "Software Engineer", img: "/images/site/illus/software-engineer-future.webp", href: "/curriculum/software-engineering" },
@@ -69,6 +76,23 @@ export default function Home() {  return (
               {"When a career clicks, students can go deeper: a 30-day internship, Life Lessons on the skills every job needs, or an Ambition Coach who does the work. "}
               <Link href="/how-it-works" style={{ fontWeight: "600", whiteSpace: "nowrap" }}>See how it works →</Link>
             </p>
+          </div>
+        </section>
+        <section style={{ background: "var(--cream)", padding: "clamp(64px,8vw,104px) 0" }}>
+          <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "0 clamp(20px,4vw,48px)" }}>
+            <div style={{ maxWidth: "640px", marginBottom: "clamp(28px,3.5vw,40px)" }}>
+              <p style={{ fontFamily: "var(--font-heading)", fontWeight: "600", fontSize: "12px", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--orange)", margin: "0 0 14px" }}>Where it fits</p>
+              <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "clamp(30px,3.6vw,44px)", letterSpacing: "-0.02em", lineHeight: "1.15", color: "var(--ink)", margin: "0 0 16px" }}>Built for the block you already have.</h2>
+              <p style={{ fontSize: "17px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0" }}>Most schools we walk into have nothing in place for career exposure. Not a weak program. Nothing. Field trips and career days only reach so far, so Ambition goes where students already are.</p>
+            </div>
+            <ul style={{ listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: "clamp(20px,2.5vw,32px)" }}>
+              {fits.map((f, i) => (
+                <li key={i} style={{ paddingTop: "18px", borderTop: "2px solid var(--orange)" }}>
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: "700", fontSize: "19px", color: "var(--ink)", margin: "0 0 6px" }}>{f.t}</h3>
+                  <p style={{ fontSize: "16px", lineHeight: "1.6", color: "var(--charcoal)", margin: "0" }}>{f.b}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         <section style={{ background: "var(--ink)", padding: "clamp(64px,8vw,104px) 0" }}>

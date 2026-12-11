@@ -106,6 +106,10 @@ style={{
 - `DEMODAY_PASSWORD`, `DEMO_PASSWORD`, `DEMO_COOKIE_SECRET` — the Demo Day lookbook and partner demo gates
 - `NEXT_PUBLIC_SITE_URL`, `MARKETING_ORIGIN` — the site's own origin for absolute links
 
+## Security rules
+
+For any change that touches sign-in, data access, database schema, secrets, dependencies or AI features, follow @SECURITY_RULES.md.
+
 ## Remi's brain
 
 Remi's context lives in the private repo `remi-sobo/remi-brain`: who he is, how he works, his voice, and every life and work area. This repo's own rules win on anything about this codebase. The brain wins on who Remi is and how he wants to work.

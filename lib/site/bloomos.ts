@@ -148,3 +148,28 @@ export async function fetchOpenCohorts(f: typeof fetch = fetch): Promise<{ id: s
     return null;
   }
 }
+
+/**
+ * A campaign's offline gifts (checks, wires, DAF grants) as entered in BloomOS,
+ * for a campaign page's counter. BloomOS leaves out Stripe gifts, which the
+ * website counts itself. Null when BloomOS can't be reached or has no campaign
+ * by that name.
+ */
+export async function fetchCampaignOfflineDollars(name: string, f: typeof fetch = fetch): Promise<number | null> {
+  const base = process.env.BLOOMOS_INTAKE_URL?.replace(/\/+$/, "");
+  const key = process.env.BLOOMOS_INTAKE_KEY;
+  if (!base || !key) return null;
+  try {
+    const res = await f(`${base}/campaign-total?name=${encodeURIComponent(name)}`, {
+      headers: { authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { offline_dollars?: unknown };
+    const n = Number(body.offline_dollars);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  } catch {
+    return null;
+  }
+}

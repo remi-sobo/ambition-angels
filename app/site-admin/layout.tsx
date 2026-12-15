@@ -8,9 +8,10 @@ import SignIn from "./SignIn";
 import SignOutButton from "./SignOutButton";
 
 // The Ambition Angels website admin (specs/bloomos-repo-split.md §6d), served
-// at ambitionangels.org/admin. Website work only: careers, games, site
-// numbers, form delivery. People, money and programs live in BloomOS. If a
-// request is unclear, it goes to BloomOS. This admin stays small on purpose.
+// at ambitionangels.org/admin. Website work: careers, games, site numbers,
+// form delivery, and Ambition Coach (specs/ambition-coach-portal.md), the one
+// program that runs on the website. Every other person, money and program
+// question lives in BloomOS. This admin stays small on purpose.
 
 export const metadata: Metadata = {
   title: "Website admin · Ambition Angels",
@@ -24,6 +25,7 @@ const NAV = [
   { href: "/admin/games", label: "Games" },
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/forms", label: "Forms" },
+  { href: "/admin/coach", label: "Coach" },
 ];
 
 export default async function SiteAdminLayout({ children }: { children: ReactNode }) {

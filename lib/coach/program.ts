@@ -1,6 +1,6 @@
-// Ambition Coach program content and shapes, shared by the public /coach
-// pages, the private /coach/me pages and the BloomOS Coach page. Client-safe:
-// no server imports here.
+// Ambition Coach content and shapes (specs/ambition-coach-portal.md), shared
+// by the signed-in pages, the staff page and the tests. Client-safe: no
+// server imports. Changing a script is an edit here.
 
 export const COACH_FIELDS = [
   "Software engineering",
@@ -23,96 +23,169 @@ export const COACH_FIELDS = [
   "Other",
 ] as const;
 
-export const PERSON_STATUSES = ["new", "talked", "ready", "matched", "done", "not_now"] as const;
-export type PersonStatus = (typeof PERSON_STATUSES)[number];
-export const PERSON_STATUS_LABELS: Record<PersonStatus, string> = {
-  new: "New",
-  talked: "Talked",
-  ready: "Ready to match",
-  matched: "Matched",
-  done: "Finished",
-  not_now: "Not now",
-};
-
-export const MATCH_STATUSES = ["proposed", "intro_sent", "active", "done", "ended"] as const;
-export type MatchStatus = (typeof MATCH_STATUSES)[number];
-export const MATCH_STATUS_LABELS: Record<MatchStatus, string> = {
-  proposed: "Proposed",
-  intro_sent: "Intro sent",
-  active: "Meeting",
-  done: "Finished",
-  ended: "Ended early",
-};
-
-export type SessionGuide = {
+export type CallGuide = {
   n: 1 | 2 | 3 | 4;
   name: string;
   goal: string;
+  /** What the student brings and does before the call. */
   studentPrep: string[];
+  /** What the coach looks at before the call. */
   coachPrep: string[];
+  /** The coach's 45 minutes: open (5), middle (30), close (10). */
+  script: { open: string[]; middle: string[]; close: string[] };
+  /** The part of the Ambition Plan this call fills. */
+  planPart: string;
 };
 
-export const SESSIONS: SessionGuide[] = [
+export const CALLS: CallGuide[] = [
   {
     n: 1,
     name: "How you got here",
-    goal: "What the job looks like on a normal day, and how your coach got into it.",
+    goal: "What the job looks like on a normal day, how your coach got in, and whether this is still it.",
     studentPrep: [
-      "Write two or three sentences on why you want this field. Put them in the first part of your plan below.",
+      "Write two or three sentences on why you want this field. Put them in your plan under \"Why.\"",
       "Bring three questions about what the job is like day to day.",
-      "Send your coach a calendar invite for 45 minutes.",
+      "Find a quiet spot with your camera on. The call is recorded so nothing you say gets lost.",
     ],
     coachPrep: [
+      "Read their \"Why\" in the plan below.",
+      "Think about a normal week for you, including the part people don't expect.",
       "Be ready to tell your real path, detours included.",
-      "Think about what a normal week looks like for you, and the part people don't expect.",
-      "Ask why they picked this field and listen for what they've heard versus what they know.",
     ],
+    script: {
+      open: [
+        "Say hi, and tell them this call is about them figuring out if this work fits. There's no wrong answer.",
+        "Ask them to read you their \"Why\" out loud.",
+      ],
+      middle: [
+        "Tell your real path into the field, including what didn't go to plan.",
+        "Walk them through an actual week: the hours, the paperwork, who you answer to.",
+        "Tell them about the part that made you think about quitting, and why you stayed.",
+        "Take their three questions. Answer them straight.",
+      ],
+      close: [
+        "Ask: \"Knowing all that, is this still it?\"",
+        "Listen for one of three answers: yes, something next to it, or not it. All three count. Hearing \"not it\" at 19 is a win.",
+        "Agree on the date for call 2 and tell them what to bring: two entry-level job postings.",
+      ],
+    },
+    planPart: "The career and why",
   },
   {
     n: 2,
     name: "How people get in",
-    goal: "The training that matters, the cheapest route that works, and entry-level jobs most people miss.",
+    goal: "The training that matters, the cheapest route that works, and the entry jobs most people miss.",
     studentPrep: [
-      "Find two entry-level job postings in this field and bring the links.",
+      "Find two entry-level job postings in this field and save the links.",
       "Write down what they ask for that you don't have yet.",
-      "Fill in what you learned from session 1 in your plan.",
+      "Fill in \"What I learned\" in your plan from call 1.",
     ],
     coachPrep: [
+      "Read \"What I learned\" in their plan.",
       "Which credential actually matters, and which ones don't?",
-      "The entry roles nobody talks about.",
-      "What you'd do if you were starting at their age, with their resources.",
+      "Think of the entry roles nobody talks about.",
     ],
+    script: {
+      open: [
+        "Ask what stuck with them from call 1.",
+        "Look at their two job postings together.",
+      ],
+      middle: [
+        "Go through what the postings ask for. Say which parts are real and which are a wish list.",
+        "Name the training or degree that matters, and the cheapest route that works: community college, certificates, apprenticeships.",
+        "Name two or three entry jobs most people don't know exist.",
+      ],
+      close: [
+        "Ask: \"If you started this week, what's the first step?\"",
+        "Tell them what you'd do if you were starting at their age, with their resources.",
+        "Agree on the date for call 3. They bring a resume, or a list of what they've done.",
+      ],
+    },
+    planPart: "What I learned",
   },
   {
     n: 3,
     name: "What the work takes",
-    goal: "The skills used every week, what hiring managers look for, and how the field has changed.",
+    goal: "The skills used every week, what hiring managers look for, and how the field is changing.",
     studentPrep: [
       "Bring your resume, or a list of what you've done if you don't have one yet.",
-      "Fill in the skills and experience you still need in your plan.",
+      "Fill in \"What I need\" in your plan.",
     ],
     coachPrep: [
-      "What you did three years ago that you don't do now. What changed, AI included.",
-      "What new hires need that you didn't.",
-      "Look over their resume with an honest eye.",
+      "Look over their resume or list with an honest eye.",
+      "What did you do three years ago that you don't do now? What changed, AI included?",
+      "What do new hires need that you didn't?",
     ],
+    script: {
+      open: [
+        "Look at the resume together. Say one thing that's working before anything else.",
+      ],
+      middle: [
+        "Show them how to put what they've already done into words a hiring manager reads.",
+        "Tell them what you did three years ago that you don't do now, and what new hires need that you didn't.",
+        "Name the skills you use every week.",
+      ],
+      close: [
+        "Help them rank three to five skills, in order. The first one has to be something they can start in the next two weeks.",
+        "Agree on the date for call 4. Ask them to finish the plan and mark it ready two days before.",
+      ],
+    },
+    planPart: "What I need, and how the field is changing",
   },
   {
     n: 4,
     name: "Next steps",
-    goal: "Read back three next steps, each with a date in the next 90 days.",
+    goal: "Three next steps, each with a date in the next 90 days, read out loud.",
     studentPrep: [
-      "Finish your Ambition Plan, including three moves with dates.",
-      "Mark it ready so your coach can read it before you meet.",
-      "Be ready to read it out loud.",
+      "Finish your Ambition Plan, including three next steps with dates.",
+      "Be ready to read it out loud. You read it, not your coach.",
     ],
     coachPrep: [
-      "Read their plan before you meet and leave your reaction on your page.",
-      "Push on the three moves. Are they specific? Are the dates real?",
-      "If you can, make one introduction to a person or opportunity. One is enough.",
+      "Read their whole plan before you meet.",
+      "Think of one person or opportunity you could introduce them to. One is enough.",
     ],
+    script: {
+      open: [
+        "Ask them to read the plan out loud, start to finish.",
+      ],
+      middle: [
+        "Push on the three steps. Are they specific? Are the dates real? Does the first one start within two weeks?",
+        "Help them cut anything vague. \"Network more\" becomes a name and a date.",
+      ],
+      close: [
+        "Make one introduction if you can.",
+        "If you both want to stay in touch, connect on LinkedIn now, on the call. That's the one connection outside this site, and it happens on the record.",
+        "Tell them what you saw in them. Be specific.",
+      ],
+    },
+    planPart: "Next steps",
   },
 ];
+
+export const CALL_MINUTES = 45;
+
+export type PersonKind = "coach" | "student";
+export const PERSON_STATUSES = ["new", "talked", "ready", "matched", "done", "not_now", "paused"] as const;
+export type PersonStatus = (typeof PERSON_STATUSES)[number];
+export const PERSON_STATUS_LABELS: Record<PersonStatus, string> = {
+  new: "New",
+  talked: "Talked",
+  ready: "Ready",
+  matched: "Matched",
+  done: "Finished",
+  not_now: "Not now",
+  paused: "Paused",
+};
+/** Who may sign in. Everyone else gets the same "check your email" answer and no code. */
+export const SIGN_IN_STATUSES: PersonStatus[] = ["ready", "matched", "done"];
+
+export const VERDICTS = ["yes", "adjacent", "not_it"] as const;
+export type Verdict = (typeof VERDICTS)[number];
+export const VERDICT_LABELS: Record<Verdict, string> = {
+  yes: "Yes, this is it",
+  adjacent: "Something next to it",
+  not_it: "Not it",
+};
 
 export type PlanMove = { action: string; due: string };
 export type AmbitionPlan = {
@@ -126,22 +199,9 @@ export type AmbitionPlan = {
 
 export const PLAN_LIMIT = 2000;
 
-export const EMPTY_PLAN: AmbitionPlan = {
-  career: "",
-  why: "",
-  learned: "",
-  needs: "",
-  changing: "",
-  moves: [
-    { action: "", due: "" },
-    { action: "", due: "" },
-    { action: "", due: "" },
-  ],
-};
-
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
-/** Normalize anything (stored jsonb or a request body) into a plan. */
+/** Normalize stored jsonb or a request body into a plan. */
 export function toPlan(raw: unknown): AmbitionPlan {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const moves = Array.isArray(r.moves) ? r.moves : [];
@@ -159,10 +219,14 @@ export function toPlan(raw: unknown): AmbitionPlan {
   };
 }
 
-/** How many of the plan's eight parts have something in them. */
-export function planProgress(p: AmbitionPlan): { filled: number; total: number } {
-  const parts = [p.career, p.why, p.learned, p.needs, p.changing, ...p.moves.map((m) => m.action)];
-  return { filled: parts.filter((s) => s.trim().length > 0).length, total: parts.length };
+/** Google Meet rooms only: every call runs on the Ambition Angels coaching account. */
+export function isMeetUrl(url: string): boolean {
+  return /^https:\/\/meet\.google\.com\/[a-z0-9-]+$/.test(url);
+}
+
+/** A coach is cleared to be matched once the screen and background check are recorded. */
+export function coachCleared(p: { screened_at: string | null; background_cleared_at: string | null }): boolean {
+  return !!p.screened_at && !!p.background_cleared_at;
 }
 
 export const fullName = (p: { first_name: string; last_name: string }) => `${p.first_name} ${p.last_name}`.trim();

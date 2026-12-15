@@ -28,7 +28,7 @@ Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here i
 
 ## Recently shipped
 
-- 2026-12-15 Ambition Coach portal phase 1: email-code sign-in, coach and student home pages, the four call scripts, the student's plan, /admin/coach (PR pending)
+- 2026-12-15 Ambition Coach portal phase 1: email-code sign-in, coach and student home pages, the four call scripts, the student's plan, /admin/coach (#655)
 
 - 2026-12-10 Home page gets "Where it fits" (advisory, AVID, CTE, youth programs) and the four-step path (Explore, Practice, Plan, Act, with the opportunity board marked coming next); /how-it-works "Going further" becomes the same path (#654, awaiting merge)
 - 2026-12-06 /companies plays the Twilio cybersecurity introship under the hero (#651, awaiting merge)

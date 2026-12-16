@@ -115,6 +115,12 @@ export default function CoachPage() {
                 I want a coach
               </a>
             </div>
+            <p className="text-gray-mid text-sm mt-6">
+              Already matched?{" "}
+              <a href="/coach/signin" className="text-cream underline underline-offset-2 hover:text-orange">
+                Sign in
+              </a>
+            </p>
           </div>
         </div>
       </section>

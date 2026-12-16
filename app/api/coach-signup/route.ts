@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { sendToBloomOS } from "@/lib/site/bloomos";
+import { recordSignup } from "@/lib/coach/signup";
 
 // Ambition Coach sign-up (/coach). One form, two kinds: a professional
-// volunteering to coach, or a young adult asking for a coach. Rows land in
-// coach_people for the resident org and are worked in BloomOS at
-// /admin/programs/coach (fenced by aa.coach). Whitelisted fields only;
-// status is set by staff, never by the client.
+// volunteering to coach, or a young adult asking for a coach. The program
+// runs on the website (specs/ambition-coach-portal.md): the sign-up lands in
+// the website's ac_people, worked at /admin/coach. It still goes to BloomOS
+// too, so the person is on the people list and coaches get Comms emails.
+// Whitelisted fields only; status is set by staff, never by the client.
 
 const clean = (v: unknown, max = 500): string =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -80,5 +82,9 @@ export async function POST(req: NextRequest) {
       { status: 500 },
     );
   }
+  await recordSignup({
+    kind, first_name, last_name, email, phone, field, role, company, linkedin,
+    age, school, program, goal, timing, referral, note,
+  });
   return NextResponse.json({ success: true });
 }

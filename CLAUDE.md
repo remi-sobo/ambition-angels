@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-This is the Ambition Angels website: the public pages, the teen games, the career library and a small website admin. BloomOS (the operating system Ambition Angels runs on) lives in its own repo, `remi-sobo/bloomos`, at app.bloomos.org. The line between them is in `specs/bloomos-repo-split.md`: anything about the website, the games or the career library lives here; anything about people, money or programs (donors, applicants, partners, coaches, board, tasks) lives in BloomOS.
+This is the Ambition Angels website: the public pages, the teen games, the career library and a small website admin. BloomOS (the operating system Ambition Angels runs on) lives in its own repo, `remi-sobo/bloomos`, at app.bloomos.org. The line between them is in `specs/bloomos-repo-split.md`: anything about the website, the games or the career library lives here; anything about people, money or programs (donors, applicants, partners, board, tasks) lives in BloomOS. The one exception is Ambition Coach, which Remi moved to the website on December 15, 2026 (`specs/ambition-coach-portal.md`); sign-ups still copy to BloomOS so coaches stay on the people list.
 
 ## Read first
 
@@ -38,7 +38,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 - `/about` — story, board of directors, advisory board (static data inline, photos in `public/images`)
 - `/donate` — Stripe donation flow (`DonateButton` → `DonateModal`); GiveButter has been removed
 - `/ambitioneverywhere` — the 2026 end of year campaign (any casing of `/AmbitionEverywhere` 308s here in `middleware.ts`). The cybersecurity introship made with Twilio plays in a popout (`app/ambitioneverywhere/`, clips in `public/ambition-everywhere/`). Campaign numbers and the `MATCH_CONFIRMED` flag live in `lib/campaign/ambitionEverywhere.ts`; gifts from the page carry `metadata.campaign` in Stripe and the teens counter adds them up (`ambitionEverywhere.server.ts`, revalidated every 5 minutes) plus `AMBITION_EVERYWHERE_OFFLINE_DOLLARS`.
-- `/coach` — Ambition Coach volunteer sign-up
+- `/coach` — Ambition Coach: the public sign-up (still copied to BloomOS) plus the signed-in portal (specs/ambition-coach-portal.md). `/coach/signin` emails a six-digit code (no passwords; only people staff set to ready, matched or done get one); `/coach/home` shows a coach or student their next call, prep, the four calls and the student's Ambition Plan (students write it, coaches read it); `/coach/call/[n]` is the call guide (coaches get the full script). Code in `lib/coach/` (content and scripts in `program.ts`, sign-in in `auth.ts`), tables `ac_*`. Staff run it at `/admin/coach`. Hard rules: coach and student never see each other's email or phone, calls only on Google Meet links from the Ambition Angels coaching account, a coach can't be matched until the screen call and background check are recorded. `/coach/me/*` still 308s to BloomOS (old private links).
 - `/founder` — founder profile
 - `/program-partners` — outreach page (noindex, not linked from nav)
 - `/update` — investor update (not linked from nav)
@@ -47,7 +47,7 @@ Next.js 14 (App Router), TypeScript, Tailwind CSS, Supabase (the website's own P
 
 **Forms go to BloomOS.** Every public form route (`apply`, `schools-inquiry`, `program-partner-signup`, `partner-waitlist`, `coach-signup`, `ygb/register`, `demoday/signup`, `quiz-submit`, `save-donation`) validates, then calls `sendToBloomOS()` in `lib/site/bloomos.ts`, which posts to the BloomOS intake API with `BLOOMOS_INTAKE_KEY`. If BloomOS is down the payload waits in `intake_outbox` and `/api/site/cron/intake-outbox` retries it every 15 minutes, so a visitor's form is never lost. The website still sends the visitor their own confirmation emails; BloomOS stores the record and alerts staff. `/apply` reads its open programs from BloomOS too. Hard rule: this site holds no BloomOS database key of any kind. The intake key is its only way in.
 
-**Website admin** (`/admin`, specs/bloomos-repo-split.md §6d) — a small admin for the website only: home (website numbers), careers curation, games health, analytics, and form delivery. Code lives in `app/site-admin/` and `app/api/site-admin/`; middleware rewrites the owned `/admin` paths (`lib/site/adminRoutes.ts`) onto it and 308s every other `/admin/*` path to app.bloomos.org. Sign-in is a Supabase magic link on the website database, limited to `SITE_ADMIN_EMAILS` (Remi and Shannon), and checked again in every page and `/api/site-admin` route. Shared UI pieces are in `app/site-admin/_ui/` and `lib/site/ui/`. Keep it small: when a request is unclear, it belongs in BloomOS.
+**Website admin** (`/admin`, specs/bloomos-repo-split.md §6d) — a small admin for the website: home (website numbers), careers curation, games health, analytics, form delivery, and Ambition Coach (`/admin/coach`). Code lives in `app/site-admin/` and `app/api/site-admin/`; middleware rewrites the owned `/admin` paths (`lib/site/adminRoutes.ts`) onto it and 308s every other `/admin/*` path to app.bloomos.org. Sign-in is a Supabase magic link on the website database, limited to `SITE_ADMIN_EMAILS` (Remi and Shannon), and checked again in every page and `/api/site-admin` route. Shared UI pieces are in `app/site-admin/_ui/` and `lib/site/ui/`. Keep it small: when a request is unclear, it belongs in BloomOS.
 
 **Website numbers for BloomOS** — `GET /api/site-admin/stats` serves daily totals behind a bearer `SITE_STATS_KEY`. BloomOS pulls it every morning into Ambition Angels' metrics.
 
@@ -99,6 +99,7 @@ style={{
 - `SITE_ADMIN_EMAILS` — who may sign in to the website admin
 - `SITE_STATS_KEY` — the bearer key BloomOS uses for the stats feed
 - `CRON_SECRET` — the outbox retry cron
+- `COACH_AUTH_SECRET` — 32+ characters; keys the Ambition Coach sign-in codes. With it unset nobody can sign in
 - `GAMES_TOKEN_SECRET` — signs Higher Wage pair tokens
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` — donations
 - `AMBITION_EVERYWHERE_OFFLINE_DOLLARS` — campaign gifts that never went through Stripe (checks, DAF grants, wires), added to the `/ambitioneverywhere` counter

@@ -12,7 +12,7 @@ import { createServerClient } from "@supabase/ssr";
 export function isSiteAdminPath(pathname: string): boolean {
   if (pathname === "/admin") return true;
   if (pathname === "/admin/careers" || pathname.startsWith("/admin/careers/")) return true;
-  return ["/admin/games", "/admin/analytics", "/admin/forms", "/admin/auth/callback"].includes(pathname);
+  return ["/admin/games", "/admin/analytics", "/admin/forms", "/admin/coach", "/admin/auth/callback"].includes(pathname);
 }
 
 /** /admin/careers/pool → /site-admin/careers/pool */

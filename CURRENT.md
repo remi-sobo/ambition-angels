@@ -14,6 +14,8 @@ Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here i
 
 ## Open
 
+- [ ] Ambition Coach portal phases 2 to 6 (`specs/ambition-coach-portal.md`). Phase 1 needs the `ambition_coach_portal.sql` migration and `COACH_AUTH_SECRET` before it works.
+
 - [ ] Build `specs/ai-output-checks.md`.
 - [ ] Split phase 4 cleanup, around December 25, 2026.
 - [ ] Fix Stripe eager-init in `/api/create-payment-intent` (from `TODO.md`).
@@ -21,9 +23,12 @@ Seeded December 1, 2026 from git history, `TODO.md` and `specs/`. Nothing here i
 
 ## Open decisions
 
-None recorded yet. Add them here as they come up, with the date and who decides.
+- 2026-12-15, Remi: does Ambition Angels' Google Workspace plan include Meet recording and transcripts? Decides how phase 4 of the coach portal gets transcripts.
+- 2026-12-15, Remi: background check vendor for coaches.
 
 ## Recently shipped
+
+- 2026-12-15 Ambition Coach portal phase 1: email-code sign-in, coach and student home pages, the four call scripts, the student's plan, /admin/coach (#655)
 
 - 2026-12-10 Home page gets "Where it fits" (advisory, AVID, CTE, youth programs) and the four-step path (Explore, Practice, Plan, Act, with the opportunity board marked coming next); /how-it-works "Going further" becomes the same path (#654, awaiting merge)
 - 2026-12-06 /companies plays the Twilio cybersecurity introship under the hero (#651, awaiting merge)
